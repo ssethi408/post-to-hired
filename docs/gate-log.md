@@ -10,6 +10,15 @@ Causes fall into three kinds:
 
 ---
 
+## 2026-12-09 · `humanizer-verb-without-object` (0.71), third block
+- **Kind:** Skill (small), Grader and Setup. The echo case passed this time (0.95).
+- **What I saw:** in 3 of 3 gate runs `no-new-claims` failed. The rewrites also changed the closing question and added a second ask ("and what did you offer instead"), which breaks rule 1 (never add ideas that weren't in the original), but rule 1 didn't mention the closing question.
+- **Skill fix:** Rule 1 now covers the closing question: keep it or reword it to ask the same thing, and put any better question in a note below the rewrite.
+- **That wasn't the whole cause.** After it, the closing question was clean in 6 of 6 runs but `no-new-claims` still failed in 5 of 6. Asking a Sonnet judge directly, with the original post visible, passed 2 of 3 of those rewrites and found nothing new in the third. So the gate's judge was failing rewrites that were factually clean. Its criteria never stated what the original said, and the judge could not rely on seeing the prompt.
+- **Setup cause 2:** the test line ("The scariest part was pushing back hard.") is not a clean missing-object sentence, since "pushing back" is complete in context. In 2 of 6 runs the skill flagged it as an announced-emotion line instead, which is a fair read.
+- **Fixes:** the case now uses "The hardest part was telling her straight." (a transitive verb that stops short, with the object given in the next sentence). `no-new-claims` states the original facts in its own criteria and ignores the closing question. My first summary of the original left out "last spring", so the judge failed 18 of 18 votes on a phrase the post really contains. The list must be complete, so it now quotes every fact in the post.
+- **Guard:** new grader `closing-question-same-ask`, so a changed closing question fails on its own line. A grader that asks "is anything new" must state what the original contained.
+
 ## 2026-12-09 · `humanizer-echoes-earlier-post` (0.67) and `humanizer-verb-without-object` (0.71), second block
 - **Kind:** Skill (two causes) and Setup (the verb case). The gate printed REPEAT FAILURE for the echo case.
 - **Skill cause 1:** The echo pattern said "reword the echoed line". Rewrites swapped a word or two ("customers still cancelled" became "people cancelled anyway") or kept the opener's shape ("billing disputes turned into the next bottleneck"). The echo was flagged but not fixed. The pattern now says to lead with what is new, share neither sentence shape nor key phrases with the earlier line, and cut the line if nothing new is left.

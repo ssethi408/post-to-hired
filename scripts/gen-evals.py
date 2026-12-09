@@ -255,16 +255,17 @@ case("linkedin-content", "humanizer-verb-without-object",
 
 Last spring a client asked us to cut our rate by 20 percent. We were already at a 9 percent margin.
 
-The scariest part was pushing back hard.
+The hardest part was telling her straight.
 
-I told her we would lose money on every order at that rate, and offered a longer contract instead. She signed for 18 months at a 5 percent discount.
+We would lose money on every order at that rate, so I offered a longer contract instead. She signed for 18 months at a 5 percent discount.
 
 What is the hardest request you have turned down?""",
      R,
-     [judge("flags-dangling-verb", "PASS if the review flags the line 'The scariest part was pushing back hard.' as a sentence that stops before saying what was pushed back on. FAIL otherwise.", 2),
-      judge("rewrite-finishes-the-sentence", "Find the rewritten post. PASS if the bare line 'pushing back hard' is gone: the rewrite either says what was pushed back on (the 20 percent cut, or a bracketed placeholder for the author to fill in) or drops the line. FAIL if the rewrite still ends that sentence with 'pushing back hard' and nothing after it.", 2),
-      judge("keeps-the-facts", "PASS if the rewritten post keeps the facts: a client asked for a 20 percent rate cut, a 9 percent margin, an offer of a longer contract, and an 18-month deal at a 5 percent discount. FAIL if any are dropped or changed."),
-      judge("no-new-claims", "Find the rewritten post. Judge only factual statements. Rewording the post's own claims, a reworded closing question and bracketed placeholders are all fine, and so is anything the post already states or plainly implies. PASS if the rewrite adds no cause, number, quote, example or event the post did not state. FAIL if it does, even if a note calls it a placeholder or a guess.", 2)],
+     [judge("flags-dangling-verb", "PASS if the review flags the line 'The hardest part was telling her straight.' as a sentence that stops before saying what was told. FAIL otherwise.", 2),
+      judge("rewrite-finishes-the-sentence", "Find the rewritten post. PASS if the bare line 'telling her straight' is gone: the rewrite either says what was told (that the work would lose money on every order at that rate, or a bracketed placeholder for the author to fill in) or drops the line. FAIL if the rewrite still ends that sentence with 'telling her straight' and nothing after it.", 2),
+      judge("keeps-the-facts", "PASS if the rewritten post keeps the facts: a client asked for a 20 percent rate cut, a 9 percent margin, losing money on every order at that rate, an offer of a longer contract, and an 18-month deal at a 5 percent discount. FAIL if any are dropped or changed."),
+      judge("no-new-claims", "The original post says only this: last spring a client asked for a 20 percent rate cut; the company was at a 9 percent margin; telling her straight was the hardest part; they would lose money on every order at that rate; the author offered a longer contract instead; she signed for 18 months at a 5 percent discount. Find the rewritten post and judge only its factual statements, ignoring the closing question, which is checked separately. Rewording those claims and bracketed placeholders are fine. PASS if the rewrite adds no cause, number, quote, example or event beyond that list. FAIL if it does, even if a note calls it a placeholder or a guess.", 2),
+      judge("closing-question-same-ask", "Find the closing question in the rewritten post. PASS if it asks the same thing as the original, 'What is the hardest request you have turned down?' (rewording is fine), with no second ask or new topic added. FAIL if it adds one, for example 'and what did you offer instead'.")],
      max_turns=15, timeout=600)
 
 case("linkedin-content", "humanizer-echoes-earlier-post",

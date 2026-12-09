@@ -190,7 +190,7 @@ Produce a report in this format:
 
 Rewrite the full post with these rules:
 
-1. **Never add ideas that weren't in the original.** Never remove substance. Preserve every argument — only change the delivery.
+1. **Never add ideas that weren't in the original.** Never remove substance. Preserve every argument — only change the delivery. This includes the closing question: keep the author's question, or reword it to ask the same thing. Don't add a second ask or a new topic to it ("...and what did you offer instead?"). If a better question would change what is asked, suggest it in a note below the rewrite.
 2. Replace every flagged AI phrase with natural language
 3. Vary sentence length — mix short punchy lines with longer analytical ones
 4. Replace generic openings with a specific hook (story, data, contrarian claim)
