@@ -277,3 +277,5 @@ If no new patterns were found, say:
 ```
 
 This step is mandatory. The skill gets sharper every time it runs. That's the point.
+
+**Order matters.** Do the file write for any new patterns first, then write the whole review (report, rewrite and the Skill Update note) as one final reply. Never send the report or the rewrite and then make a tool call before the Skill Update, because the final message the user sees would be only the tail of the review.

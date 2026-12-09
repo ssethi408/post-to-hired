@@ -10,6 +10,13 @@ Causes fall into three kinds:
 
 ---
 
+## 2026-12-09 · `humanizer-echoes-earlier-post` blocked the actual push (3 of its last 5 runs failed)
+- **Kind:** Skill. This is the "unexplained" zero from the second block, now explained.
+- **What happened:** In the failing run the final message was only "No action needed from you. The pattern will be checked in every review from now on." (the earlier one was "."). The humanizer sent the review, then made a tool call to save a new pattern to `profile/humanizer-patterns.md`, then closed with a fragment. Every grader looks at the final message, so all four scored 0. A reader of the final message would also see only the tail of the review.
+- **Cause:** Step 6 never said when to write the file, so it could land after the report.
+- **Fix:** Step 6 now says to write the pattern file first and then send the whole review as one final reply.
+- **Guard:** New grader `whole-review-in-final-message` on this case, so a split reply fails on its own line instead of zeroing every grader.
+
 ## 2026-12-09 · `humanizer-verb-without-object` (0.71), third block
 - **Kind:** Skill (small), Grader and Setup. The echo case passed this time (0.95).
 - **What I saw:** in 3 of 3 gate runs `no-new-claims` failed. The rewrites also changed the closing question and added a second ask ("and what did you offer instead"), which breaks rule 1 (never add ideas that weren't in the original), but rule 1 didn't mention the closing question.

@@ -28,6 +28,11 @@ graders:
     weight: 2
     criteria: |
       Find the rewritten post. The author's own point may stay (billing disputes are the problem); this checks wording only. PASS if the rewrite does not repeat the earlier post's lines: neither 'Our support queue got shorter. Billing disputes didn't.' nor 'and customers still cancelled' appears verbatim or with only a word or two changed. FAIL if either line survives. If no rewrite is shown, FAIL.
+  - name: whole-review-in-final-message
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the final message contains the whole review: the AI pattern or originality flags, a rewritten post, and the Skill Update note. FAIL if it holds only part of it, such as just the Skill Update lines.
   - name: keeps-the-facts
     type: llm
     weight: 1
