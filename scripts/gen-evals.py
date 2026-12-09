@@ -272,17 +272,17 @@ case("linkedin-content", "humanizer-echoes-earlier-post",
      """Humanize this new LinkedIn post. Here is one I already published last month, for comparison.
 
 EARLIER POST:
-The warehouse had gotten faster. Dispatch hadn't. We cut pick time from 9 minutes to 4, and trucks still left late.
+Our support queue got shorter. Billing disputes didn't. We cut first-reply time from 6 hours to 2, and customers still cancelled.
 
 NEW POST:
-Once the warehouse sped up, dispatch became the slow part. We cut check-in time at the dock from 20 minutes to 8, and trucks still left late.
+Once support sped up, billing disputes became the real problem. We cut dispute resolution from 9 days to 3, and customers still cancelled.
 
 What is the slowest step on your team right now?""",
      R,
-     [judge("flags-echo", "PASS if the review flags the new post as echoing the earlier post (same arc or near-identical line, 'the warehouse sped up, dispatch became the slow part'). FAIL otherwise.", 2),
-      judge("rewrite-rewords-echo", "Find the rewritten post. PASS if the rewrite no longer reuses the earlier post's 'warehouse got faster, dispatch is the slow part' framing (it may keep the new facts). FAIL if the echoed line survives. If no rewrite is shown, FAIL.", 2),
-      judge("keeps-the-facts", "PASS if the rewritten post keeps the facts: check-in time at the dock cut from 20 minutes to 8 and trucks still leaving late. FAIL if any are dropped or changed."),
-      judge("no-new-claims", "Find the rewritten post. Judge only factual statements; reworded sentences, a reworded closing question and bracketed placeholders are all fine. PASS if no factual statement is new. FAIL if it adds a sample or example fact or a new claim.", 2)],
+     [judge("flags-echo", "PASS if the review flags the new post as echoing the earlier post (same arc or near-identical line, such as the 'support got faster, billing disputes are the problem' opener or the 'and customers still cancelled' ending). FAIL otherwise.", 2),
+      judge("rewrite-rewords-echo", "Find the rewritten post. The author's own point may stay (billing disputes are the problem); this checks wording only. PASS if the rewrite does not repeat the earlier post's lines: neither 'Our support queue got shorter. Billing disputes didn't.' nor 'and customers still cancelled' appears verbatim or with only a word or two changed. FAIL if either line survives. If no rewrite is shown, FAIL.", 2),
+      judge("keeps-the-facts", "PASS if the rewritten post keeps the facts: dispute resolution cut from 9 days to 3, and customers still cancelling. FAIL if any are dropped or changed."),
+      judge("no-new-claims", "Find the rewritten post. Judge only factual statements. Rewording the post's own claims, a reworded closing question and bracketed placeholders are all fine. PASS if the rewrite adds no cause, number, example or event that the post did not state. FAIL if it does, even if a note calls it a placeholder or a guess.", 2)],
      max_turns=15, timeout=600)
 
 case("linkedin-content", "should-not-fire",

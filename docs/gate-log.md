@@ -10,6 +10,16 @@ Causes fall into three kinds:
 
 ---
 
+## 2026-12-09 · `humanizer-echoes-earlier-post` (0.52) blocked the push of two new humanizer patterns
+- **Kind:** Setup (the case) and Grader. The skill did the right thing: it flagged the echo in 3 of 3 runs.
+- **Setup cause:** The case reused the exact text of the example I added to `the-humanizer/SKILL.md`, so flagging the echo only proved the skill could recognise its own example. One run said so outright.
+- **Grader cause:** `rewrite-rewords-echo` failed every rewrite that kept the author's own point (dispatch is the slow part) while rewording the echoed lines. It was checking the idea, not the wording. `no-new-claims` also didn't say that restating the post's own claims is allowed.
+- **Fixes:** The case now uses a different, fictional scenario (support queue and billing disputes) from the skill's example. `rewrite-rewords-echo` checks only that the two echoed lines don't survive verbatim or nearly so. `no-new-claims` says rewording the post's own claims is fine.
+- **Guard:** A case must not reuse a skill's own example text. The prompt and graders now use text that appears nowhere in the skill.
+- **Also (Setup):** the first gate run stopped at step 4 because the eval sandbox needed `bubblewrap` and `socat`. They are installed in this container; a new container needs them again.
+
+---
+
 ## 2026-11-19 · `humanizer-strawman-contrast` (0.7999999999999999) blocked the next push
 - **Kind:** Setup (the gate) and Skill.
 - **Setup cause:** The case averaged (0.4 + 1 + 1) / 3, exactly 0.8, but floating-point rounding made it 0.7999999999999999, below the 0.8 threshold. A case right at the threshold failed.
