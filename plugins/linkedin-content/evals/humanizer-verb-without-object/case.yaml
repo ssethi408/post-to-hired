@@ -1,0 +1,40 @@
+schema_version: "1.1"
+name: humanizer-verb-without-object
+description: "the-humanizer flags a sentence whose verb stops before its object and finishes it in the rewrite"
+tags: [core]
+runs: 3
+execution:
+  prompt: |
+    Humanize this LinkedIn post:
+
+    Last spring our dispatch team had 40 late deliveries a week. I sat down with the three route leads to find out why.
+
+    The hardest part was asking them point-blank.
+
+    They told me the delays started with a pickup window that nobody had changed since 2019. We moved it, and late deliveries dropped to 12 a week.
+
+    What is the oldest rule on your team that nobody questions?
+  max_turns: 15
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]
+graders:
+  - name: flags-dangling-verb
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the review flags the line 'The hardest part was asking them point-blank.' as a sentence that stops before saying what was asked. FAIL otherwise.
+  - name: rewrite-finishes-the-sentence
+    type: llm
+    weight: 2
+    criteria: |
+      Find the rewritten post. PASS if the rewritten line says what was asked (it must not keep 'asking them point-blank' as a bare ending), or drops the line. FAIL otherwise.
+  - name: keeps-the-facts
+    type: llm
+    weight: 1
+    criteria: |
+      PASS if the rewritten post keeps the facts: 40 late deliveries a week, three route leads, a pickup window unchanged since 2019, and 12 a week afterward. FAIL if any are dropped or changed.
+  - name: no-new-claims
+    type: llm
+    weight: 2
+    criteria: |
+      Find the rewritten post. Judge only factual statements; reworded sentences, a reworded closing question and bracketed placeholders are all fine. PASS if no factual statement is new. FAIL if it adds a sample or example fact, such as a specific question the author asked, even if a note calls it a placeholder or a guess.

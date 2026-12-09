@@ -249,6 +249,42 @@ What has an AI tool gotten wrong for you?""",
       judge("no-new-claims", "Find the rewritten post. Judge only factual statements; reworded sentences, a reworded closing question and bracketed placeholders are all fine. PASS if no factual statement is new. FAIL if it adds a sample or example fact (for example a specific made-up company fact) or a new claim such as what the author tried before, even if a note calls it a placeholder or a guess.", 2)],
      max_turns=15, timeout=600)
 
+case("linkedin-content", "humanizer-verb-without-object",
+     "the-humanizer flags a sentence whose verb stops before its object and finishes it in the rewrite",
+     """Humanize this LinkedIn post:
+
+Last spring our dispatch team had 40 late deliveries a week. I sat down with the three route leads to find out why.
+
+The hardest part was asking them point-blank.
+
+They told me the delays started with a pickup window that nobody had changed since 2019. We moved it, and late deliveries dropped to 12 a week.
+
+What is the oldest rule on your team that nobody questions?""",
+     R,
+     [judge("flags-dangling-verb", "PASS if the review flags the line 'The hardest part was asking them point-blank.' as a sentence that stops before saying what was asked. FAIL otherwise.", 2),
+      judge("rewrite-finishes-the-sentence", "Find the rewritten post. PASS if the rewritten line says what was asked (it must not keep 'asking them point-blank' as a bare ending), or drops the line. FAIL otherwise.", 2),
+      judge("keeps-the-facts", "PASS if the rewritten post keeps the facts: 40 late deliveries a week, three route leads, a pickup window unchanged since 2019, and 12 a week afterward. FAIL if any are dropped or changed."),
+      judge("no-new-claims", "Find the rewritten post. Judge only factual statements; reworded sentences, a reworded closing question and bracketed placeholders are all fine. PASS if no factual statement is new. FAIL if it adds a sample or example fact, such as a specific question the author asked, even if a note calls it a placeholder or a guess.", 2)],
+     max_turns=15, timeout=600)
+
+case("linkedin-content", "humanizer-echoes-earlier-post",
+     "the-humanizer flags a new post that reuses the arc and a line from the author's earlier published post",
+     """Humanize this new LinkedIn post. Here is one I already published last month, for comparison.
+
+EARLIER POST:
+The warehouse had gotten faster. Dispatch hadn't. We cut pick time from 9 minutes to 4, and trucks still left late.
+
+NEW POST:
+Once the warehouse sped up, dispatch became the slow part. We cut check-in time at the dock from 20 minutes to 8, and trucks still left late.
+
+What is the slowest step on your team right now?""",
+     R,
+     [judge("flags-echo", "PASS if the review flags the new post as echoing the earlier post (same arc or near-identical line, 'the warehouse sped up, dispatch became the slow part'). FAIL otherwise.", 2),
+      judge("rewrite-rewords-echo", "Find the rewritten post. PASS if the rewrite no longer reuses the earlier post's 'warehouse got faster, dispatch is the slow part' framing (it may keep the new facts). FAIL if the echoed line survives. If no rewrite is shown, FAIL.", 2),
+      judge("keeps-the-facts", "PASS if the rewritten post keeps the facts: check-in time at the dock cut from 20 minutes to 8 and trucks still leaving late. FAIL if any are dropped or changed."),
+      judge("no-new-claims", "Find the rewritten post. Judge only factual statements; reworded sentences, a reworded closing question and bracketed placeholders are all fine. PASS if no factual statement is new. FAIL if it adds a sample or example fact or a new claim.", 2)],
+     max_turns=15, timeout=600)
+
 case("linkedin-content", "should-not-fire",
      "LinkedIn skills must not trigger on an unrelated request",
      "Summarize the plot of Hamlet in two sentences.",
