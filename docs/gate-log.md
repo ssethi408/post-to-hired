@@ -10,6 +10,14 @@ Causes fall into three kinds:
 
 ---
 
+## 2026-12-09 · `humanizer-echoes-earlier-post` (0.67) and `humanizer-verb-without-object` (0.71), second block
+- **Kind:** Skill (two causes) and Setup (the verb case). The gate printed REPEAT FAILURE for the echo case.
+- **Skill cause 1:** The echo pattern said "reword the echoed line". Rewrites swapped a word or two ("customers still cancelled" became "people cancelled anyway") or kept the opener's shape ("billing disputes turned into the next bottleneck"). The echo was flagged but not fixed. The pattern now says to lead with what is new, share neither sentence shape nor key phrases with the earlier line, and cut the line if nothing new is left.
+- **Skill cause 2:** The verb-without-object pattern told the skill to finish the sentence with "the thing asked", and its example supplied a made-up object. That clashes with rule 9 (no sample facts), so rewrites either invented what was asked or left the bare verb in. It now says to finish from what the post already states, else leave a bracketed placeholder or cut the line, and never to guess.
+- **Setup cause:** The verb case reused the skill's own example sentence ("asking them point-blank"), the same leak as the first block. It now uses a pricing scenario that appears nowhere in the skill, and the graders accept a bracketed placeholder as finishing the sentence.
+- **Unexplained:** 1 of 9 runs of the echo case scored 0 on every grader with a final message of just ".". The trace was gone and 6 reruns did not reproduce it. Not fixed. If it comes back, keep the trace.
+- **Guard:** The graders stay one condition each, and both cases now use text that appears nowhere in the skill.
+
 ## 2026-12-09 · `humanizer-echoes-earlier-post` (0.52) blocked the push of two new humanizer patterns
 - **Kind:** Setup (the case) and Grader. The skill did the right thing: it flagged the echo in 3 of 3 runs.
 - **Setup cause:** The case reused the exact text of the example I added to `the-humanizer/SKILL.md`, so flagging the echo only proved the skill could recognise its own example. One run said so outright.

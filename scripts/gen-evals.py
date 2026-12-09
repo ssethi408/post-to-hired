@@ -250,21 +250,21 @@ What has an AI tool gotten wrong for you?""",
      max_turns=15, timeout=600)
 
 case("linkedin-content", "humanizer-verb-without-object",
-     "the-humanizer flags a sentence whose verb stops before its object and finishes it in the rewrite",
+     "the-humanizer flags a sentence whose verb stops before its object and finishes it in the rewrite using only what the post says",
      """Humanize this LinkedIn post:
 
-Last spring our dispatch team had 40 late deliveries a week. I sat down with the three route leads to find out why.
+Last spring a client asked us to cut our rate by 20 percent. We were already at a 9 percent margin.
 
-The hardest part was asking them point-blank.
+The scariest part was pushing back hard.
 
-They told me the delays started with a pickup window that nobody had changed since 2019. We moved it, and late deliveries dropped to 12 a week.
+I told her we would lose money on every order at that rate, and offered a longer contract instead. She signed for 18 months at a 5 percent discount.
 
-What is the oldest rule on your team that nobody questions?""",
+What is the hardest request you have turned down?""",
      R,
-     [judge("flags-dangling-verb", "PASS if the review flags the line 'The hardest part was asking them point-blank.' as a sentence that stops before saying what was asked. FAIL otherwise.", 2),
-      judge("rewrite-finishes-the-sentence", "Find the rewritten post. PASS if the rewritten line says what was asked (it must not keep 'asking them point-blank' as a bare ending), or drops the line. FAIL otherwise.", 2),
-      judge("keeps-the-facts", "PASS if the rewritten post keeps the facts: 40 late deliveries a week, three route leads, a pickup window unchanged since 2019, and 12 a week afterward. FAIL if any are dropped or changed."),
-      judge("no-new-claims", "Find the rewritten post. Judge only factual statements; reworded sentences, a reworded closing question and bracketed placeholders are all fine. PASS if no factual statement is new. FAIL if it adds a sample or example fact, such as a specific question the author asked, even if a note calls it a placeholder or a guess.", 2)],
+     [judge("flags-dangling-verb", "PASS if the review flags the line 'The scariest part was pushing back hard.' as a sentence that stops before saying what was pushed back on. FAIL otherwise.", 2),
+      judge("rewrite-finishes-the-sentence", "Find the rewritten post. PASS if the bare line 'pushing back hard' is gone: the rewrite either says what was pushed back on (the 20 percent cut, or a bracketed placeholder for the author to fill in) or drops the line. FAIL if the rewrite still ends that sentence with 'pushing back hard' and nothing after it.", 2),
+      judge("keeps-the-facts", "PASS if the rewritten post keeps the facts: a client asked for a 20 percent rate cut, a 9 percent margin, an offer of a longer contract, and an 18-month deal at a 5 percent discount. FAIL if any are dropped or changed."),
+      judge("no-new-claims", "Find the rewritten post. Judge only factual statements. Rewording the post's own claims, a reworded closing question and bracketed placeholders are all fine, and so is anything the post already states or plainly implies. PASS if the rewrite adds no cause, number, quote, example or event the post did not state. FAIL if it does, even if a note calls it a placeholder or a guess.", 2)],
      max_turns=15, timeout=600)
 
 case("linkedin-content", "humanizer-echoes-earlier-post",
