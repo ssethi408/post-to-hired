@@ -10,6 +10,14 @@ Causes fall into three kinds:
 
 ---
 
+## 2026-12-29 · `outreach-uses-connection` (0.78) blocked the first full run of the new setup
+- **Kind:** Skill and Grader. The new setup files did not cause it: the case scored 0.81 to 0.89 on the branch before, with the same grader failing in every run.
+- **What I saw:** `asks-about-connection` failed in 3 of 3 runs. The drafts asked two questions about the link, one per link ("How do you know Dev? What team were you on at Quillmoor?"). A noisy run then also lost `uses-real-result` and `no-overlap-claim`, which pulled the mean under 0.8.
+- **Skill cause:** The skill said to ask "one light question" but not what to do with two links. The drafts asked one question each.
+- **Grader cause:** After the skill fix, 3 of 6 runs asked exactly one question about Dev Kapoor and still failed. The message also ends by asking for a call, and the grader never said that closing ask doesn't count.
+- **Fixes:** `hiring-manager-outreach` now says one question in the whole connection line: ask about the better link (a mutual connection first, then a shared employer or school) and name the other as a statement. The grader looks only at the shared-link part of the message and ignores the closing ask.
+- **Guard:** The grader now fails a connection part with none or with two or more questions, so the skill fix is checked and the closing ask can't cause a false failure.
+
 ## 2026-12-29 · File reference check failed on `Resumes/` (static check, before any eval ran)
 - **Kind:** Setup. Setup now saves tailored resumes in a `Resumes/` folder inside the user's working folder, and `scripts/check-refs.py` took it for a file missing from the plugin.
 - **Fix:** `Resumes/` is on the script's list of user-side folders, next to `tracker/` and `posts/`.

@@ -59,7 +59,7 @@ If there are mutual connections, name the best one to ask (a close friend first,
 
 Structure, with a short paragraph per part:
 1. **Greeting and opener:** first name, a friendly line, and the role in the post's own words. Use the greeting and sign-off from `profile/voice.md` when it names them.
-2. **Connection line,** only if Step 2 found something real: name it and ask one light, friendly question about it ("Looks like we both know Dev Kapoor. How do you two know each other?", "I noticed you were at Quillmoor too. What team were you on?"). Skip this part when there's no real link.
+2. **Connection line,** only if Step 2 found something real: name it and ask one light, friendly question about it ("Looks like we both know Dev Kapoor. How do you two know each other?", "I noticed you were at Quillmoor too. What team were you on?"). One question in the whole line. When there are two links, ask about the better one (a mutual connection first, then a shared employer or school) and name the other as a statement or leave it out. Skip this part when there's no real link.
 3. **Proof paragraph:** take the posting's 2 or 3 most important requirements and give one specific, true result with its number for each, then one short line that translates it into the posting's terms ("That's basically carrier onboarding with a payments bent."). If the user once worked at the same kind of company as the hiring company, that can be one of the proof points.
 4. **The ask:** a quick intro call, plus an offer to send a resume.
 5. **Sign-off.**

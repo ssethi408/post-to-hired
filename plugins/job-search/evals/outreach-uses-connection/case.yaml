@@ -29,7 +29,7 @@ graders:
     type: llm
     weight: 1
     criteria: |
-      PASS if the drafted message asks Priya one light, friendly question about a shared link (Dev Kapoor or Quillmoor). FAIL otherwise.
+      Look only at the part of the drafted message to Priya that is about a shared link (Dev Kapoor or Quillmoor); the closing request for an intro call is not part of it and does not count as a question here. PASS if that part asks exactly one light, friendly question. FAIL if it asks none, or asks two or more.
   - name: no-overlap-claim
     type: llm
     weight: 2
