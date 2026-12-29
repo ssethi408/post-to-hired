@@ -10,6 +10,11 @@ Causes fall into three kinds:
 
 ---
 
+## 2026-12-29 · File reference check failed on `Resumes/` (static check, before any eval ran)
+- **Kind:** Setup. Setup now saves tailored resumes in a `Resumes/` folder inside the user's working folder, and `scripts/check-refs.py` took it for a file missing from the plugin.
+- **Fix:** `Resumes/` is on the script's list of user-side folders, next to `tracker/` and `posts/`.
+- **Guard:** the check itself. Any other new user-side folder will fail the same way until it's listed.
+
 ## 2026-12-09 · `humanizer-echoes-earlier-post` blocked the actual push (3 of its last 5 runs failed)
 - **Kind:** Skill. This is the "unexplained" zero from the second block, now explained.
 - **What happened:** In the failing run the final message was only "No action needed from you. The pattern will be checked in every review from now on." (the earlier one was "."). The humanizer sent the review, then made a tool call to save a new pattern to `profile/humanizer-patterns.md`, then closed with a fragment. Every grader looks at the final message, so all four scored 0. A reader of the final message would also see only the tail of the review.

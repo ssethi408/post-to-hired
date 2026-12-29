@@ -14,7 +14,7 @@ In Claude Code, each skill shows up with its plugin's name in front, for example
 
 | Skill | What it does |
 |---|---|
-| `setup` | Interviews you once and writes your profile: targets, settings, story bank, voice, LinkedIn author profile. Can load a fictional example profile so you can try everything first. Ends with a privacy check |
+| `setup` | Asks 9 short questions, one at a time, starting with your resume, then checks how well a real job fits you. Adds more later, only when a skill needs it. Can load a fictional example profile so you can try everything first |
 
 **`linkedin-content` plugin**
 
@@ -31,7 +31,7 @@ In Claude Code, each skill shows up with its plugin's name in front, for example
 |---|---|
 | `find-hiring-managers` | Qualifies hiring-manager posts you find on LinkedIn against your targets, researches the role, and drafts outreach in your voice. You do the searching and sending |
 | `hiring-manager-outreach` | Checks how you're connected to a hiring manager (mutual connections, shared school or employer), suggests a warm intro, and drafts a short message that ties your real results to the posting |
-| `pipeline-tracker` | One row per opportunity, from lead to offer. Flags follow-ups that are due and gives a weekly summary |
+| `pipeline-tracker` | One row per opportunity, from lead to offer. Tells you the one thing to do next, lists your hiring manager leads, flags follow-ups that are due and gives a weekly summary |
 | `tailor-resume` | Tailors your master resume to a job description, reviews every change with you, then saves a PDF per application |
 | `mock-interview` | Runs a live mock interview for a specific role and stage, one question at a time, then debriefs every answer |
 | `interview-researcher` (agent) | Builds the prep brief: what the role needs, gaps you'll be probed on, likely questions, your best story for each |
@@ -41,52 +41,68 @@ Interviewer styles included: recruiter screen, hiring manager, skeptical bar-rai
 
 ## Quickstart
 
-**Before you start:** you need Claude Code. Resume tailoring also needs Python with `python-docx` and LibreOffice (for the PDF), and works best with your resume as a `.docx`:
+**1. Install.** In Claude, open **Customize**, then **Plugins**. Choose **Add marketplace**, enter `ssethi408/post-to-hired`, and add two plugins: **setup** and **job-search**. Add **linkedin-content** later, when you want help with posts.
+
+**2. Make a folder.** Create a folder called `Job Search`, put your resume in it (a `.docx` works best), and open that folder in Claude Cowork or Claude Code. Your answers are saved there, so a plain web chat can't run setup.
+
+**3. Say "set me up".** You get 9 short questions, one at a time, starting with your resume. Most have a suggested answer, "skip" always works, and you can stop and come back to the same question.
+
+**4. Get your first result.** The last question asks for a job you're curious about. Claude scores it against what you want, shows what matches and what's missing, and saves it as the first row in your tracker.
+
+After that, say *"what's next?"* any day for the one most useful thing to do.
+
+Claude may ask permission the first time a skill reads or writes a file. That's expected.
+
+<details>
+<summary>Installing with commands in Claude Code</summary>
+
+```
+/plugin marketplace add ssethi408/post-to-hired
+/plugin install setup@post-to-hired
+/plugin install job-search@post-to-hired
+/plugin install linkedin-content@post-to-hired
+```
+
+If the skills don't show up right away, restart Claude Code.
+</details>
+
+### For resume PDFs only
+
+Tailoring a resume into a PDF also needs Python with `python-docx`, and LibreOffice. You don't need either for setup, fit checks, outreach or the tracker.
 
 ```
 pip install python-docx
 ```
 
-LibreOffice: install it from libreoffice.org, or `brew install --cask libreoffice` on a Mac. The first time a skill needs to run a command or write a file, Claude Code asks your permission. That's expected.
+LibreOffice: install it from libreoffice.org, or `brew install --cask libreoffice` on a Mac.
 
-**1. Install** (in Claude Code):
+### Try it with a made-up person first
 
-```
-/plugin marketplace add ssethi408/post-to-hired
-/plugin install setup@post-to-hired
-/plugin install linkedin-content@post-to-hired
-/plugin install job-search@post-to-hired
-```
+Say *"set me up with the example profile"*. Setup loads a complete profile for Maya Okafor, a fictional product manager, and marks it as the example. The LinkedIn skills, hiring-manager outreach and the tracker work with it straight away. Resume tailoring and mock interviews also need a resume file, so point `RESUME_SOURCE` in `profile/settings.md` at a real `.docx` first. Say *"set me up"* when you're ready, and your details replace Maya's.
 
-Only want one half? Install `setup` plus just that plugin. If the skills don't show up right away, restart Claude Code.
+### Your files
 
-**2. Make your profile.** Create a working folder for your job search (for example `~/job-search`), start Claude from it, and say *"set me up"*. The `setup` skill interviews you in short rounds, pulls what it can from your resume and a few things you've written, and writes your `profile/` folder there. Quick mode takes about 10 minutes, full mode about 30. You can stop after any round and pick it up later.
-
-Want to try the skills before writing anything about yourself? Say *"set me up with the example profile"*. Setup loads a complete profile for Maya Okafor, a fictional product manager, and marks it as the example. The LinkedIn skills, hiring-manager outreach and the tracker work with it straight away. Resume tailoring and mock interviews also need a resume file, so point `RESUME_SOURCE` in `profile/settings.md` at a real `.docx` first. Run setup again when you're ready, and it replaces Maya with you.
-
-Prefer to fill it in by hand? The blank templates are in [`plugins/setup/skills/setup/templates/`](plugins/setup/skills/setup/templates/) and Maya's finished profile is in [`plugins/setup/skills/setup/example/maya-okafor/`](plugins/setup/skills/setup/example/maya-okafor/). Copy the templates into `profile/` and fill them in.
+Setup writes the files marked with a star. The rest appear when a skill needs them. Prefer to fill them in by hand? The blank templates are in [`plugins/setup/skills/setup/templates/`](plugins/setup/skills/setup/templates/) and Maya's finished profile is in [`plugins/setup/skills/setup/example/maya-okafor/`](plugins/setup/skills/setup/example/maya-okafor/).
 
 ```
-job-search/
+Job Search/
 └── profile/
-    ├── author.md           who you want reading your posts, your proof bank
-    ├── voice.md            how you write
-    ├── about-me.md         your story bank
-    ├── targets.md          what you're looking for
-    ├── settings.md         where your resume lives, where PDFs go, where the tracker lives
+    ├── targets.md *        what you're looking for
+    ├── settings.md *       where your resume lives, where PDFs go, where the tracker lives
+    ├── about-me.md *       your story bank
+    ├── voice.md *          how you write
+    ├── author.md           who you want reading your posts, asked before your first post
     ├── interview-rubric.md optional
     ├── humanizer-patterns.md     created by the humanizer as it learns
     ├── calibration-posts.md      created by the playbook as you post
     └── interviewer-styles/       styles you add
 ```
 
-The skills also create `tracker/` (your pipeline) and `posts/` (your finished LinkedIn posts) next to `profile/`. If your working folder is a git repository, setup adds all three to its `.gitignore`.
+The skills also create `tracker/` (your pipeline), `Resumes/` (tailored PDFs) and `posts/` (your finished LinkedIn posts) next to `profile/`. If your working folder is a git repository, setup adds them all to its `.gitignore`.
 
 Everything the skills learn about you is saved in `profile/`, never inside the plugins, so plugin updates never wipe it.
 
-You don't have to fill everything in on day one. Each skill asks for what it's missing and offers to save your answer.
-
-**3. Try it:**
+### Things to say
 
 - *"Help me write a LinkedIn post about the reorg I led last year."*
 - *"Here's a job posting, tailor my resume for it."*
@@ -110,7 +126,7 @@ To change a skill's method rather than your own settings, fork this repo, edit t
 Your profile holds your resume, your stories and your targets. It never belongs in a public repo.
 
 - It stays in your working folder on your own computer. Claude reads it during a session like any other file you work with, but no skill commits, publishes or sends it anywhere else.
-- If your working folder is a git repository, setup checks that `profile/` and `tracker/` are in its `.gitignore`.
+- If your working folder is a git repository, setup adds `profile/`, `tracker/`, `posts/`, `Resumes/` and resume files to its `.gitignore`.
 - This repo's own `.gitignore` blocks `profile/`, `tracker/`, `posts/`, `*.docx`, `*.pdf` and any call-notes file. If you fork it, check `git status` before every push.
 - The proof bank in `author.md` marks every fact as shareable or not. Anything internal to an employer stays not shareable until you decide otherwise.
 
@@ -120,7 +136,7 @@ These skills help you write, research and track. They don't scrape LinkedIn or a
 
 ## Tests
 
-Every plugin has an eval suite in `plugins/<name>/evals/`, run with Claude Code's built-in `claude plugin eval`. The cases cover each skill end to end with the fictional Maya Okafor profile: loading the example profile, writing a post through the full brief, humanize and gate path, tailoring a resume and stopping for approval, qualifying a hiring manager's post, refusing to scrape LinkedIn, adding to the tracker, and running and debriefing a mock interview. Each suite also has a case checking its skills stay quiet on unrelated requests.
+Every plugin has an eval suite in `plugins/<name>/evals/`, run with Claude Code's built-in `claude plugin eval`. The cases cover each skill end to end with the fictional Maya Okafor profile: the setup questions, the fit check, loading the example profile, writing a post through the full brief, humanize and gate path, tailoring a resume and stopping for approval, qualifying a hiring manager's post, refusing to scrape LinkedIn, adding to the tracker, and running and debriefing a mock interview. Each suite also has a case checking its skills stay quiet on unrelated requests.
 
 If you change a skill, run the full gate before you push:
 

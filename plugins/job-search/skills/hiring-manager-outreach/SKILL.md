@@ -26,16 +26,21 @@ Read from the working folder you were started in (never search other folders or 
 
 If `profile/` is missing, say so and offer the `setup` skill (it may be listed as `setup:setup`).
 
+If `profile/settings.md` says `USE_PAST_CHATS: no`, use only these files, the resume and this conversation, even if you remember more about the user.
+
 From the user, get:
 1. **The post:** the hiring manager's name, title, company and what they wrote.
+   - **Is this the right person?** They're confirmed if their own post or the listing says they're hiring for the role, or the user says so. If the person is a best guess (the tracker's `notes` say so, or `find-hiring-managers` did), stop, say in a few words why it's a guess, and ask only: "Is [name] the right person for this role, or do you know who is?" Don't draft anything until the user answers. Then update the tracker's `notes`.
 2. **The job posting** if there is one. If it's a public URL on the company's site or a job board, fetch it and pull out the role's real focus (it can differ from the post), its 2 or 3 most important requirements, location and pay if listed. If the page needs JavaScript and comes back empty, search the web for the exact job title plus the company name and use the posting that turns up. If the only copy is on LinkedIn, ask the user to paste it; don't open LinkedIn pages yourself.
    - **Pay:** if the posting lists pay below the floor in `profile/targets.md`, say so in your notes to the user, never in the message.
-4. **Have you written to them before?** Check the tracker for a row with this person as `contact_name`. If you can't check, ask the user once. If they've already messaged, write a follow-up instead of a first message.
 3. **How they're connected.** If the user hasn't given it, ask once, and say exactly what to copy from the hiring manager's LinkedIn profile:
    - the "mutual connections" line (who the shared connections are),
    - anything under "Highlights" (for example "You both studied at ..." or "You both worked at ..."),
    - the Education and Experience sections (schools, employers and years).
    If the user says there's nothing in common, take their word for it and move on.
+4. **Have you written to them before?** Check the tracker for a row with this person as `contact_name`. If you can't check, ask the user once. If they've already messaged, write a follow-up instead of a first message.
+
+Once the person is confirmed, a missing answer on the last two never holds up the draft. Write it without a connection line, then ask for what's missing in one short question below it, and leave the tracker offer for after they answer.
 
 ## Step 2: Work out the connection
 
@@ -63,7 +68,7 @@ Rules:
 - **Vary the lead.** Don't open with the user's job title, team size or the same headline result every time. Pick the proof that fits this posting.
 - **Pick proof by role type.** Use a result only where it fits: an AI or security result for AI or security roles, a payments result for payments roles. Describe each by what it did ("vetted 100+ AI features before they shipped"), not by an internal name the reader won't know.
 - **Don't claim the user applied** unless they said they did.
-- Use only facts from `profile/about-me.md`, the user's resume or what the user said in this conversation. No flattery, no "I came across your post", no em-dashes. Don't mention gaps.
+- Use only facts from `profile/about-me.md`, the user's resume or what the user said in this conversation. Never use a story marked `[private: interview only]`. No flattery, no "I came across your post", no em-dashes. Don't mention gaps.
 - 150 words or fewer. Casual and warm, the way the user actually talks, not a resume summary.
 - Also draft a **connection-request note** under 300 characters, the most LinkedIn allows, for when they aren't connected yet.
 

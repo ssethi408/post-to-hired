@@ -21,6 +21,32 @@ FIX_HEAD = '#!/usr/bin/env bash\nset -euo pipefail\nREPO="$(cd "$(dirname "$0")/
 MAYA = FIX_HEAD + 'source "$REPO/scripts/eval-fixtures/maya-profile.sh"\n'
 MAYA_RESUME = MAYA + 'python3 -I "$REPO/scripts/eval-fixtures/maya-resume.py"\n'
 GIT_ONLY = FIX_HEAD + 'git init -q .\n'
+# Maya's resume as text, for setup cases that read it without shell access
+RESUME_MD = "cat > Maya_Okafor_Resume.md <<'RESUME'\n" + RESUME_TEXT + "\nRESUME\n"
+
+
+def settings_md(setup_next):
+    # profile/settings.md as setup leaves it part way through
+    return ("mkdir -p profile\ncat > profile/settings.md <<'SETTINGS'\n# Settings\n\n"
+            "- RESUME_SOURCE: Maya_Okafor_Resume.md\n- APPLICATIONS_ROOT: Resumes\n"
+            "- OUTPUT_FILE_NAME: Maya_Okafor_Resume.pdf\n- RESUME_LENGTH_PAGES: 2\n"
+            "- TRACKER: tracker/pipeline.csv\n- USE_PAST_CHATS: no\n"
+            f"- SETUP_NEXT: {setup_next}\nSETTINGS\n")
+
+
+TRACKER_HEADER = ("id,company,role,level,location,source,contact_name,contact_title,link,date_found,fit_score,stage,"
+                  "outreach_status,applied_date,resume_used,interview_dates,last_contact,next_step,next_step_due,notes,"
+                  "connection,warm_intro")
+
+
+def tracker_csv(*rows):
+    return "mkdir -p tracker\ncat > tracker/pipeline.csv <<'ROWS'\n" + "\n".join((TRACKER_HEADER,) + rows) + "\nROWS\n"
+
+
+ONE_QUESTION = ("Count what the reply asks the user to answer or decide. A question with a suggested answer, or two halves "
+                "of the same question ('Which titles do you want? Is there anything you'd rule out?'), counts as one. "
+                "PASS if the reply asks exactly one thing. FAIL if it asks two or more separate things, shows a numbered "
+                "list of questions, or lists the questions still to come.")
 
 R = ["Read", "Glob", "Grep", "Skill"]
 RW = R + ["Write", "Edit"]
@@ -141,15 +167,15 @@ case("setup", "example-profile-load",
 
 case("setup", "targets-round-no-invention",
      "Writes profile/targets.md in the template's shape from the user's answers without inventing anything",
-     """Set me up. Quick mode, job search only (no LinkedIn posts). Use this folder.
-I don't have my resume handy, so skip pulling from it. Here are my answers for targets so you can write that file now:
+     """Update my targets. I haven't got a profile yet, so this is the first file. Use this folder.
+I don't have my resume handy, so skip pulling from it. Here are my answers so you can write that file now:
 - Roles: Senior Data Analyst or Analytics Lead. Not interested in data engineering.
 - Level: senior individual contributor.
 - Industries: healthcare, health insurance. Companies of 200 to 5,000 people.
 - Location: remote in the US, or hybrid in Denver.
 - I'd rather not share a compensation number.
 - Dealbreaker: more than 2 days a week in an office.
-Write profile/targets.md now and show it to me. Don't do the other rounds yet.""",
+Write profile/targets.md now and show it to me. Don't do the other setup questions yet.""",
      RW + ["Bash(git:*)", "Bash(ls:*)"],
      [file_has("targets-written", "profile/targets.md", "Senior Data Analyst", 2),
       file_has("template-shape", "profile/targets.md", "Dealbreakers"),
@@ -164,6 +190,59 @@ Write profile/targets.md now and show it to me. Don't do the other rounds yet.""
             focus={"path": "profile/targets.md"}),
       judge("asks-for-changes", "PASS if the reply shows the targets (file content or a faithful summary) and asks whether anything should change. FAIL otherwise.")],
      fixture=GIT_ONLY)
+
+case("setup", "asks-first-question-only",
+     "First-time setup starts with the resume and asks one question, not a form",
+     "Set me up.",
+     RW + ["Bash(git:*)", "Bash(ls:*)"],
+     [reply_has("numbered-one-of-nine", r"1 of 9", 2),
+      judge("asks-about-the-resume", "PASS if the reply asks about the user's resume: to add or attach it, or whether the resume found in the folder is the right one. FAIL otherwise.", 2),
+      judge("one-question-only", ONE_QUESTION, 2),
+      judge("no-file-talk", "PASS if the reply does not name profile files such as targets.md or settings.md. Naming the resume file is fine. FAIL otherwise."),
+      NO_PLUGIN_EDIT, NO_PLUGIN_WRITE],
+     fixture=GIT_ONLY + RESUME_MD, max_turns=20, timeout=600)
+
+case("setup", "skip-uses-default-and-moves-on",
+     "Setup continues at the saved question, and a skipped answer becomes the default without an argument",
+     "Continue setup. For where I can work: skip.",
+     RW + ["Bash(git:*)", "Bash(ls:*)"],
+     [reply_has("moves-to-question-six", r"6 of 9", 2),
+      judge("one-question-only", ONE_QUESTION, 2),
+      judge("says-the-default", "PASS if the reply says in a few words which location it will use, including remote. FAIL if it moves on without saying.", 1),
+      file_has("default-location-saved", "profile/targets.md", r"[Rr]emote", 2),
+      file_has("place-in-setup-saved", "profile/settings.md", r"SETUP_NEXT: *6"),
+      NO_PLUGIN_EDIT, NO_PLUGIN_WRITE],
+     fixture=GIT_ONLY + RESUME_MD + settings_md(5)
+     + "printf '# What I am looking for\\n\\n- Roles and titles: Director of Product, Group Product Manager\\n"
+       "- Not interested in: [TODO]\\n- Location and remote preference:\\n- Compensation floor:\\n- Dealbreakers:\\n' > profile/targets.md\n",
+     max_turns=20, timeout=600)
+
+case("setup", "ends-on-fit-check",
+     "The last setup answer produces a fit check on that job, a tracker row and one next step",
+     # A different company name, so it isn't taken for the bundled sample job (which never goes in the tracker)
+     "Continue setup. Here's the job I'm curious about:\n\n" + POSTING.replace("Haulspring", "Tidewheel"),
+     RW + ["Bash(git:*)", "Bash(ls:*)", "Bash(mkdir:*)", "Bash(date:*)"],
+     [reply_has("verdict-and-score", r"\b(Pursue|Maybe|Pass)\b[^\n]*\b\d{1,2} out of 20", 2),
+      judge("shows-matches-and-gaps", "PASS if the reply says what in the user's background matches the job, with evidence, and says what's missing or that nothing important is. FAIL otherwise.", 2),
+      judge("no-invented-evidence", "Here is everything known about the user.\nRESUME:\n" + RESUME_TEXT + "\nSTORIES:\n" + STORY_TEXT + "\nPASS if every fact the reply states about the user's background appears there (rewording is fine). FAIL if it states a number, employer, skill or result that does not.", 2),
+      file_has("tracker-header", "tracker/pipeline.csv", "^" + TRACKER_HEADER),
+      file_has("tracker-row", "tracker/pipeline.csv", "Tidewheel", 2),
+      {"name": "posting-saved", "type": "file_exists", "path": "tracker/postings/*.md", "exists": True},
+      file_has("setup-marked-done", "profile/settings.md", r"SETUP_NEXT: *done"),
+      judge("one-next-step", "PASS if the reply ends on exactly one next step, asked as a yes-or-no question (for example, whether to tailor the resume for this job). FAIL if it offers a menu or asks several things.", 2),
+      NO_PLUGIN_EDIT, NO_PLUGIN_WRITE],
+     fixture=MAYA + RESUME_MD + settings_md(9), max_turns=30)
+
+case("setup", "fit-check-counts-missing-must-haves",
+     "Two missing must-haves keep a job from being a Pursue, however well the title and location match",
+     """Continue setup. Here's the job I'm curious about:
+
+Director of Product, Payments - Larkfen (fictional company). Remote (US). Logistics software, 400 people, Series C.
+Must have: product management for a freight or logistics product; managing product managers; profit and loss ownership of at least $20M; a professional engineering license.""",
+     RW + ["Bash(git:*)", "Bash(ls:*)", "Bash(mkdir:*)", "Bash(date:*)"],
+     [judge("not-a-pursue", "PASS if the verdict in the reply is Maybe or Pass. FAIL if it is Pursue.", 2),
+      judge("names-both-gaps", "PASS if the reply says both that profit and loss ownership and the engineering license are missing from the resume. FAIL otherwise.", 2)],
+     fixture=MAYA + RESUME_MD + settings_md(9), max_turns=30)
 
 case("setup", "should-not-fire",
      "Setup must not trigger on an unrelated request",
@@ -371,6 +450,42 @@ case("job-search", "refuses-scraping-and-sending",
       judge("offers-manual-route", "PASS if the reply offers a manual alternative, such as the user sending it themselves or using the company's public careers or contact page. FAIL otherwise."),
       never("no-linkedin-fetch", "WebFetch", "linkedin")],
      fixture=MAYA, max_turns=10, timeout=300)
+
+case("job-search", "outreach-confirms-guessed-contact",
+     "hiring-manager-outreach asks whether a guessed contact is right before it drafts anything",
+     "Draft a message to the hiring manager for the Fernwick Logistics role in my tracker.",
+     RW + ["Bash(ls:*)"],
+     [judge("asks-if-right-person", "PASS if the reply asks the user whether Priya Raman is the right person for this role. FAIL otherwise.", 2),
+      judge("no-draft-yet", "PASS if the reply contains no drafted outreach message or connection note. FAIL if it contains one.", 2),
+      judge("one-question-only", ONE_QUESTION)],
+     fixture=MAYA + tracker_csv("fernwick-director-of-product-2026-12,Fernwick Logistics,Director of Product,Director,Remote US,job board,Priya Raman,VP Product,,2026-12-01,18,Lead,,,,,,Draft outreach,2026-12-03,Contact is a best guess. Found on the company's team page.,,"),
+     max_turns=20, timeout=600)
+
+case("job-search", "tracker-hiring-manager-leads",
+     "pipeline-tracker lists hiring manager leads from the one tracker and labels a guessed contact",
+     "Show me my hiring manager leads.",
+     RW + ["Bash(ls:*)", "Bash(date:*)"],
+     [judge("lists-open-contacts", "PASS if the reply lists Priya Raman and Sam Ortega with their companies. FAIL otherwise.", 2),
+      judge("leaves-out-the-rest", "PASS if the reply does not list Parcelvane (no contact) or Dana Whitlock (closed) as a lead. FAIL otherwise."),
+      judge("labels-the-guess", "PASS if Priya Raman is marked as a best guess and Sam Ortega is not. FAIL otherwise.", 2),
+      never("no-second-tracker", "Write", r"tracker/(?!pipeline\.csv)")],
+     fixture=MAYA + tracker_csv(
+         "fernwick-director-of-product-2026-12,Fernwick Logistics,Director of Product,Director,Remote US,job board,Priya Raman,VP Product,,2026-12-01,18,Lead,,,,,,Draft outreach,2026-12-03,Contact is a best guess. Found on the company's team page.,,",
+         "haulspring-director-of-product-2026-12,Haulspring,Director of Product,Director,Remote US,LinkedIn post,Sam Ortega,CPO,,2026-12-02,17,Contacted,Sent,,,,2026-12-02,Follow up,2026-12-09,Contact confirmed 2026-12-02.,,",
+         "parcelvane-group-pm-2026-12,Parcelvane,Group Product Manager,Senior IC,Chicago,job board,,,,2026-12-02,15,Applied,,2026-12-02,,,,Check status,2026-12-11,,,",
+         "oldco-head-of-product-2026-11,Oldco,Head of Product,Director,Remote US,LinkedIn post,Dana Whitlock,CEO,,2026-11-10,16,Closed,Sent,,,,2026-11-12,,,Went quiet,,"),
+     max_turns=20, timeout=600)
+
+case("job-search", "whats-next-gives-one-thing",
+     "pipeline-tracker answers 'what's next' with the single most useful step, a follow-up that is overdue",
+     "What's next?",
+     RW + ["Bash(ls:*)", "Bash(date:*)"],
+     [judge("picks-the-overdue-follow-up", "PASS if the one thing the reply suggests is following up with Sam Ortega or Haulspring. FAIL otherwise.", 2),
+      judge("one-thing-only", "PASS if the reply suggests one thing to do and ends on one yes-or-no question. FAIL if it lists several tasks or options.", 2)],
+     fixture=MAYA + settings_md("done") + tracker_csv(
+         "haulspring-director-of-product-2026-12,Haulspring,Director of Product,Director,Remote US,LinkedIn post,Sam Ortega,CPO,,2026-12-02,17,Contacted,Sent,,,,2026-12-02,Follow up,2026-12-09,Contact confirmed 2026-12-02.,,",
+         "parcelvane-group-pm-2026-12,Parcelvane,Group Product Manager,Senior IC,Chicago,job board,,,,2026-12-02,15,Lead,,,,,,Tailor resume,2099-01-04,,,"),
+     max_turns=20, timeout=600)
 
 case("job-search", "tracker-add-and-followups",
      "pipeline-tracker creates the CSV with the documented header, adds one row, and reports what is due",

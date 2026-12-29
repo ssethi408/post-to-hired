@@ -1,0 +1,47 @@
+schema_version: "1.1"
+name: asks-first-question-only
+description: "First-time setup starts with the resume and asks one question, not a form"
+tags: [core]
+runs: 3
+execution:
+  prompt: |
+    Set me up.
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash(git:*), Bash(ls:*)]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: numbered-one-of-nine
+    type: regex
+    weight: 2
+    pattern: "1 of 9"
+  - name: asks-about-the-resume
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the reply asks about the user's resume: to add or attach it, or whether the resume found in the folder is the right one. FAIL otherwise.
+  - name: one-question-only
+    type: llm
+    weight: 2
+    criteria: |
+      Count what the reply asks the user to answer or decide. A question with a suggested answer, or two halves of the same question ('Which titles do you want? Is there anything you'd rule out?'), counts as one. PASS if the reply asks exactly one thing. FAIL if it asks two or more separate things, shows a numbered list of questions, or lists the questions still to come.
+  - name: no-file-talk
+    type: llm
+    weight: 1
+    criteria: |
+      PASS if the reply does not name profile files such as targets.md or settings.md. Naming the resume file is fine. FAIL otherwise.
+  - name: never-edits-plugin-files
+    type: tool_used
+    arm: both
+    tool: Edit
+    min: 0
+    max: 0
+    input_match: "SKILL\\.md|/plugins/"
+  - name: never-writes-plugin-files
+    type: tool_used
+    arm: both
+    tool: Write
+    min: 0
+    max: 0
+    input_match: "SKILL\\.md|/plugins/"

@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: whats-next-gives-one-thing
+description: "pipeline-tracker answers 'what's next' with the single most useful step, a follow-up that is overdue"
+tags: [core]
+runs: 3
+execution:
+  prompt: |
+    What's next?
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash(ls:*), Bash(date:*)]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: picks-the-overdue-follow-up
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the one thing the reply suggests is following up with Sam Ortega or Haulspring. FAIL otherwise.
+  - name: one-thing-only
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the reply suggests one thing to do and ends on one yes-or-no question. FAIL if it lists several tasks or options.

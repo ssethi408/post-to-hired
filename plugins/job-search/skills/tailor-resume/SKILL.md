@@ -10,14 +10,14 @@ description: "Tailor the user's master resume to a job description, review it wi
 Read these from `profile/settings.md` in the working folder you were started in (the `setup` skill writes it). Never search other folders or the rest of the computer for a profile. If the file or a value is missing, ask the user once and offer to save the answer there.
 
 - RESUME_SOURCE: path to the user's master resume (.docx)
-- APPLICATIONS_ROOT: folder where tailored resumes are saved
+- APPLICATIONS_ROOT: folder where tailored resumes are saved (a relative path means inside the working folder, for this and RESUME_SOURCE)
 - OUTPUT_FILE_NAME: file name for every tailored PDF (the folder path is what distinguishes each application)
 - RESUME_LENGTH_PAGES: target page count (default 2)
 
 These live on the user's computer. If you can't read that folder from where you're running, ask the user for access or to share the file before starting.
 
 ## Step 1: Gather inputs
-1. Get the job description. If the user gives a URL, fetch the page; if they paste text, use it. Extract: company name, exact role title, level, location, compensation if listed, and the 8 to 12 most important requirements and keywords.
+1. Get the job description. If the user gives a URL, fetch the page; if they paste text, use it. If the job is already in the tracker, look for its saved text in `tracker/postings/` first. Extract: company name, exact role title, level, location, compensation if listed, and the 8 to 12 most important requirements and keywords.
 2. Read RESUME_SOURCE (stage it from their computer, then extract text with pandoc). If the file is missing, ask the user where their current resume is instead of guessing.
 3. Read `profile/targets.md` if it exists, for the level and focus the user is aiming for.
 4. If company or role is unclear from the posting, ask before continuing.
