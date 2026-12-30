@@ -1,7 +1,7 @@
 {
   "name": "setup",
-  "version": "0.2.0",
-  "description": "Interviews you once and builds the profile every other skill reads.",
+  "version": "0.4.2",
+  "description": "Five short questions, starting with your resume, then a fit check on a real job. Builds the profile every other skill reads.",
   "author": {
     "name": "Sudhanshu Sethi",
     "url": "https://github.com/ssethi408"

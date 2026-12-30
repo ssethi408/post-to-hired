@@ -1,132 +1,119 @@
 ---
 name: "setup"
-description: "Set up a new user's post-to-hired profile by interviewing them and writing the profile/ files every other skill reads: author.md, voice.md, about-me.md, targets.md, settings.md and, optionally, interview-rubric.md. Pulls what it can from a resume, writing samples or a LinkedIn profile export so the user types as little as possible. Use when the user says \"set me up\", \"set up post-to-hired\", \"create my profile\", \"get started\", \"onboard me\", or when another skill finds no profile/ folder. Also use to update one part later (\"update my voice\", \"change my targets\")."
+description: "Set up a new user's post-to-hired profile in 5 short questions, one at a time, starting with their resume and ending with a fit check on a real job. Writes the profile/ files every other skill reads: targets.md, settings.md, about-me.md and voice.md, and later author.md and interview-rubric.md. Use when the user says \"set me up\", \"set up post-to-hired\", \"create my profile\", \"get started\", \"onboard me\", \"continue setup\", or when another skill finds no profile/ folder. Also use to add depth or update one part later (\"update my voice\", \"change my targets\", \"add more stories\", \"set up my LinkedIn profile\")."
 ---
 
 # Setup
 
-Builds the user's `profile/` folder. Every other skill in post-to-hired reads it, so a good profile here is the biggest single improvement to everything else.
+Gets a new user from nothing to a first useful result: 5 short questions, one at a time, then a fit check on a real job. Everything else can wait until a skill needs it.
 
 ## Files bundled with this skill
 
 Paths below are relative to this skill's own folder (the folder this SKILL.md is in), not the user's working folder.
 
 - `templates/`: one blank template per profile file. Write every profile file in the shape of its template.
-- `example/maya-okafor/`: a complete profile for a fictional product manager. Show it when the user wants to see what "done" looks like, or load it (see Step 0) so they can try the other skills first.
+- `rounds.md`: the longer rounds (more stories, voice, LinkedIn author profile, interview rubric). Read it only when one is needed. Never run it during first-time setup.
+- `example/maya-okafor/`: a complete profile for a fictional product manager, for trying the skills first.
+- `example/sample-job.md`: a fictional job posting. It shows the shape of a made-up job for a user who has none to check yet.
 
 ## Rules
 
-- **Ask in rounds, not all at once.** One round per file, at most 6 questions per round, in one message. Wait for answers before the next round.
-- **Pull before you ask.** If the user can give you a resume, writing samples, or their LinkedIn profile (a pasted "About" section, or the PDF from "More → Save to PDF" on their profile), extract everything you can from it first, then ask only for what's missing.
-- **Write each file as soon as its round is done**, show it, and ask "Anything to change?" before moving on. Partial setup is useful; the user can stop at any time.
-- **Never invent.** Leave a blank or `[TODO: ...]` where you don't have an answer.
-- **Everything is private by default.** See the privacy check at the end.
+- **One question per message**, as worded in the table. Never show the next question, a list of what's coming, or two numbered questions together. Start each with its number: "**3 of 5**".
+- **Say what to do.** Every message ends on the question, so the user always knows what's next.
+- **Offer an answer.** Where the resume suggests one, show it, so "yes" is enough. "Skip" always works: never ask again. Use the default in the table, say which one you used in a few words ("I'll go with Austin, plus remote."), and ask the next question in the same message.
+- **Take what they give you.** If one message answers several questions, save them all and go to the next open one. Never ask something the resume or an earlier message already answered.
+- **Save after every answer**, without showing the file or asking for approval. Then set `SETUP_NEXT` in `profile/settings.md` to the next open question's number before you send the message, so setup can continue there if the user stops.
+- **Never invent.** Write `[TODO]` in any field you don't have an answer for, "None" only when the user said there are none, and "prefer not to say" when they'd rather not answer.
+- **Keep it short.** A sentence or two around each question. Name the resume file when you need to, but no other files, folders or skills while asking.
 
-## Step 0: Where and how much
+## Before question 1
 
-Ask in one message:
+Look at the working folder you were started in. Never search other folders.
 
-1. **Working folder.** "Which folder will you start Claude in for your job search?" Default: the current folder. The profile goes in `profile/` inside it.
-2. **What they'll use:** LinkedIn posts, resume tailoring, hiring-manager outreach and tracking, mock interviews. Skip rounds for parts they won't use.
-3. **Quick or full.** Quick (about 10 minutes): the minimum each skill needs. Full (about 30 minutes): richer stories and voice, better output from day one.
-4. **What they can share up front:** resume file, 2 or 3 posts or emails they wrote, their LinkedIn About section or profile PDF.
-5. **Or try the example first?** Load the fictional Maya Okafor profile so they can test the other skills right away and set up their own later.
+- **No `profile/` folder:** start. Say in one line: "5 short questions, then I'll check a real job for you. Say skip or stop any time." Then ask question 1 in the same message.
+- **`profile/settings.md` has a number in `SETUP_NEXT`:** say "Welcome back" and ask that question, or the next one that isn't answered yet. A number above 5 comes from an older version: ask question 5.
+- **Every file starts with the `EXAMPLE PROFILE` line:** say you'll replace the example with their own details, then start at question 1. Setup rewrites four of the files. Remove the example's `profile/author.md` and `profile/interview-rubric.md` too, or, if you can't delete files, overwrite them with the blank templates, so nothing of the example is left.
+- **Any other profile:** say what's there and what's still `[TODO]`, and ask which part to change. Never overwrite a file without asking.
+- **No folder you can write to** (for example a plain web chat): say that setup needs a folder on their computer to remember their answers, tell them to make one called "Job Search" and open it in Claude Cowork or Claude Code, and stop there.
+- **They ask to try the example first:** see "Example profile" below.
 
-**Loading the example:** copy every `.md` file from `example/maya-okafor/` except `README.md` into `profile/` in the working folder. Copy each one with Read and Write rather than shell commands, so it works the same everywhere and needs no shell permission. Then add this first line to each copied file: `<!-- EXAMPLE PROFILE: fictional. Run setup again to replace it with your own. -->`. Tell the user the profile is fictional and that any skill they run will write as Maya until they replace it. Resume tailoring and mock interviews also need a real resume: Maya's `example/maya-okafor/settings.md` points to a file that doesn't exist, so the user should set RESUME_SOURCE in `profile/settings.md` before trying those. When they later run setup for real, treat files that still have that first line as safe to replace, and say so before replacing them.
+## The 5 questions
 
-If `profile/` already exists, read it, list which files are present, which have `[TODO]`s, and which are still the example profile, and offer to fill only the gaps. Never overwrite a file without asking.
+| # | Ask | Default if skipped |
+|---|---|---|
+| 1 | If the folder already has one resume: "I found [file name]. Is that the one to use?" If it has several, list them, suggest the one changed most recently, and ask which they send most. If it has none: "Add your resume to this folder, or attach it here. A Word file (.docx) works best." | With a resume in the folder, use the one you suggested. With none, ask for their current title, years of experience and city in one line, then go on to question 2 |
+| 2 | "I read you as [current or last title], [years] years, in [city]; tell me if that's off. Which job titles do you want next? I'd suggest [three titles]." | Keep what the resume says, and the suggested titles |
+| 3 | "Where can you work: remote, hybrid or on site, and near which city?" If you know their city, suggest it. | The resume's city, plus remote |
+| 4 | "Any dealbreakers, or a minimum salary? I only use these to flag mismatches, never in a message." | Leave both as `[TODO]`. Say you won't rule anything out for now |
+| 5 | "Paste a job you're curious about: its text, or a link. No job yet? Say skip and I'll show you on a made-up one." | Run the fit check on a made-up job straight away. Here "skip" means "show me one on a made-up job", never "skip the fit check". Do it in this reply, whatever their targets say, and never say the fit check was skipped |
 
-## Round 1: targets.md (job search, tailoring, mock interviews)
+What to save, and where:
 
-Pull from the resume first: current title, level, industry, location.
+- **1:** all of these, without asking about any of them. Protect the folder first (see "Privacy").
+   - `profile/settings.md`, in the shape of `templates/settings.md`. Set `RESUME_SOURCE` to the resume's path. If it was attached, save a copy in the working folder first. Set `OUTPUT_FILE_NAME` to `Firstname_Lastname_Resume.pdf`, and `RESUME_LENGTH_PAGES` to 2 for 10 or more years of experience, otherwise 1. Keep the template's other values. If the resume isn't a `.docx`, carry on, and say in a few words that tailoring will need a Word version later.
+   - `profile/about-me.md`, in the shape of `templates/about-me.md`: the career summary, their schools and employers with dates (outreach looks for shared ones), and the resume's two strongest results as stories. Fill in only what the resume says, and leave the rest as `[TODO]`. Leave out anything the resume or the user calls confidential.
+   - `profile/voice.md`, in the shape of `templates/voice.md`: set Core voice to "Plain and friendly." and keep the template's hard rules. `hiring-manager-outreach` asks for a writing sample when it first matters.
+- **2:** the titles go in `profile/targets.md`, in the shape of `templates/targets.md`. Take the level from the titles they chose, and the industries from the resume. If they correct something the resume says, save the correct version in `profile/about-me.md` and mention once that the resume still has the old one.
+- **3, 4:** `profile/targets.md`. If they name roles they'd rule out, save those too.
 
-Ask:
-1. What roles and titles are you going for? Any you'd rule out?
-2. What level: individual contributor, manager, director, executive?
-3. Which industries or kinds of company (size, stage)?
-4. Location and remote preference?
-5. Compensation floor? (Optional. Say it's only used to flag mismatches and never leaves their computer.)
-6. Dealbreakers, and any dream companies?
+**Past chats:** `USE_PAST_CHATS` starts as `no`: use only this folder and this conversation, in setup and in every skill after it, even if you remember more. Don't ask about it. Change it to `yes` if the user asks you to use what you already know. If they ask, say that this doesn't switch off Claude's memory itself. That's in their Claude settings.
 
-Write `profile/targets.md` in the shape of `templates/targets.md`.
+## Finish: the fit check
 
-## Round 2: settings.md (tailoring and tracker)
+This is the point of setup, so do it straight after question 5, in the same reply. Don't stop to ask or explain first: save the tracker row, the posting and `SETUP_NEXT` before you write the reply, and write the reply only when all seven steps are done.
 
-Ask:
-1. Where is your master resume? (Path to a .docx. If they only have a PDF, say tailoring works best from a .docx and offer to continue with what they have.)
-2. Where should tailored resumes go? Default: `~/Documents/Resumes`.
-3. What should every tailored PDF be called? Suggest `Firstname_Lastname_Resume.pdf`.
-4. How many pages? Default 2 for 10+ years of experience, otherwise 1.
-5. Tracker: a local CSV (default `tracker/pipeline.csv`) or a Google Sheet (paste the link)?
+1. **Get the posting.** Use pasted text as it is. Fetch a link, unless it's a LinkedIn page: never open those, and ask the user to paste the text instead. If a page comes back empty, ask for the text too. With no job yet, write a short made-up posting for the first title they want, in the shape of `example/sample-job.md`: an invented company, a place they can work, and five requirements that are typical for that title, not picked to match their resume. Say it's made up. Do this every time they have no job, even if their targets and resume don't agree: raise that mismatch after the fit check, never in place of it.
+2. **Score it** from 1 to 5 on each of role, level, location, and industry or company, against `profile/targets.md`. That's a score out of 20. For industry, 5 is the same one, 3 is one where their work carries over (say what does), and 1 is unrelated.
+3. **Compare the requirements** with the resume. Use only what's written there, in its own words and numbers. Never relabel it (11 years in B2B software is not 11 years in product; 6 years in logistics is not 6 years in freight marketplaces) and never add to it (a feature the resume says was shut down was not necessarily launched by them). Years you can count from dates are fine. A missing skill is a gap, not something to explain away. Then set the role score by how many of the must-haves the resume shows, not by the title alone: 5 with none missing, 4 with one, 3 with two, 2 with three, 1 with more. One the resume shows in part counts as shown, but say so under "What's missing". Must-haves are the experience, skills and credentials the posting requires. Leave out nice-to-haves and general traits and working relationships, such as "strong communicator" or "works well with sales".
+4. **Show it** in this shape, and nothing longer:
 
-Write `profile/settings.md` in the shape of `templates/settings.md`. If they chose a CSV, offer to create it with this header row (the same columns the pipeline-tracker skill uses):
+```
+**[Role] at [Company]: [Pursue | Maybe | Pass], [score] out of 20**
+[One sentence on why.]
+
+- **What matches:** [two or three, each with the evidence from the resume]
+- **What's missing:** [the gaps that matter, or "nothing important"]
+```
+
+   Pursue is 16 or more, Maybe is 12 to 15, and Pass is under 12. Two limits come before the score: any dealbreaker makes it a Pass, and with two or more missing must-haves the total is never more than 15, so a Maybe at best. Say so in the one sentence when a limit applies.
+5. **Save it** as the first row of the tracker at `TRACKER` in `profile/settings.md`, unless it was the made-up job. Create the file with this header (the same columns the pipeline-tracker skill uses), set `stage` to `Lead`, put the score in `fit_score`, `source` to `other` unless they said where it came from, `id` to company, role and month (`acme-product-manager-2026-11`), `next_step` to what you're about to offer, and `next_step_due` to 2 business days from today. Save the posting's text as `tracker/postings/[id].md`, since postings get taken down and tailoring needs it. For a Pass, set `stage` to `Closed` with the reason in `notes`, and leave both blank.
 
 ```
 id,company,role,level,location,source,contact_name,contact_title,link,date_found,fit_score,stage,outreach_status,applied_date,resume_used,interview_dates,last_contact,next_step,next_step_due,notes,connection,warm_intro
 ```
 
-## Round 3: about-me.md (stories, used everywhere)
+6. **Wrap up in two lines at most:** the job is in their tracker, and their answers are saved in this folder on their computer. Mention that they can say "what's next?" any day. For the made-up job, say only that their answers are saved.
+7. **End on one next step**, as a yes-or-no question. Never a menu. It is the last thing in the message: put any caveat before the wrap-up, never after the question and never as a second thing to do.
+   - Pursue or Maybe: "Should I tailor your resume for this one?"
+   - Pass: "Want to paste another job?"
+   - The made-up job: "When you find a real one, paste it here and I'll check it. Want a few tips on where to look?"
 
-Pull from the resume first: draft a 3 to 5 line career summary and list the 4 to 6 results on it that could become stories.
+Set `SETUP_NEXT` to `done` before you send this message.
 
-Then ask (quick mode: just 1 and 2; full mode: all):
-1. Here's the summary I drafted. What's wrong or missing?
-2. Pick 3 of these results. For each: what was the situation, what did *you* do, what was the result, what did you learn?
-3. A time something went wrong and what you did about it.
-4. A disagreement with a manager or stakeholder and how it ended.
-5. A decision you made without enough information.
-6. Anything you're proud of that isn't on the resume.
+If they say yes to tailoring, load the `job-search:tailor-resume` skill (or `tailor-resume` if that's the only one listed). It needs a `.docx` and two free programs to make the PDF. That comes up only now, never during the questions. If they say no or not now, set the row's `next_step` to "Decide whether to apply" and `next_step_due` to a week from today, so "what's next?" doesn't repeat the offer tomorrow.
 
-Write `profile/about-me.md` in the shape of `templates/about-me.md`, each story in the template's format, with the question types it's good for. Mark anything internal to an employer (customer names, internal numbers) as `[private: interview only]`. Those can be told in an interview but not posted.
+## Privacy
 
-## Round 4: voice.md (posts, outreach, rewrites)
+Do this right after question 1, and again whenever setup continues in a new conversation, without making it a step the user sees:
 
-Best input: 2 or 3 things they wrote themselves (posts, emails, a doc). Analyze those first: sentence length, how they open, how they close, words they use often, punctuation habits, lists vs. prose. Show your read in 5 lines and ask if it's right.
+- If the working folder is inside a git repository, make sure `.gitignore` covers `profile/`, `tracker/`, `posts/`, `Resumes/`, `*.docx`, `*.pdf` and the resume file itself. Add what's missing. If the repository looks public, warn the user and suggest another folder before going on.
+- Leave home addresses, phone numbers, personal emails and other people's private details out of every profile file. No skill needs them there; the resume has the contact details.
 
-Then ask:
-1. Describe how you want to sound in three words.
-2. Words or phrases that make you cringe?
-3. How do you open a post: story, number, opinion, question?
-4. How do you end one?
-5. Emojis, em-dashes, hashtags: yes or no?
-6. "I" or "we" when talking about team work?
+## Example profile
 
-Write `profile/voice.md` in the shape of `templates/voice.md`. Put their own samples in the Samples section only after checking them for private details with the user.
+For "try the example first" or "set me up with the example profile":
 
-## Round 5: author.md (LinkedIn only)
+1. Copy every `.md` file from `example/maya-okafor/` except `README.md` into `profile/`. Copy each one with Read and Write rather than shell commands, so it works the same everywhere.
+2. Add this first line to each copy: `<!-- EXAMPLE PROFILE: fictional. Run setup again to replace it with your own. -->`
+3. Do the git check under "Privacy".
+4. Tell the user that Maya Okafor is fictional, that every skill writes as Maya until they say "set me up", and that tailoring a resume and mock interviews need their own real resume.
 
-This is the linkedin-funnel-playbook's SETUP, run here so the user does it once. Ask the playbook's five questions:
+## Adding more later
 
-1. Who do you want engaging with your posts? 2 or 3 reader types: role, context, what they're working through.
-2. What does each reader type get from following you, in their words?
-3. What does good engagement look like at 90 days (give a number) and at 1 year?
-4. Proof bank: build it from `profile/about-me.md`, then ask the user to mark each item verified or unverified, and shareable or not. Employer-internal items default to not shareable.
-5. Jargon: 10 to 15 words from their field a stranger wouldn't know.
+Setup leaves out what most people don't need on day one. Read `rounds.md` and run the one round that fits when:
 
-Also ask: 2 or 3 topics to be known for, follower count, how often they post now, target posts per week, how long they'll give a change before judging it, and their last 3 posts if they have any.
+- **Their first LinkedIn post:** Round 5, the author profile. `linkedin-post` and `linkedin-funnel-playbook` hand off here for it.
+- **Their first mock interview:** offer Round 3 for more stories. Don't hold up the interview if they'd rather start.
+- **They ask** for more on their voice, targets, settings or interview scoring, or for "the full setup".
 
-Write `profile/author.md` in the shape of `templates/author.md`.
-
-## Round 6 (optional): interview-rubric.md
-
-Only if they use mock interviews and their field has its own bar. Ask: "What does a great answer look like in your field that a general interviewer might miss?" Turn the answer into 1 to 3 extra rubric rows and write `profile/interview-rubric.md` in the shape of `templates/interview-rubric.md`.
-
-## Privacy check (always, before finishing)
-
-1. List every file written, as a short table: file / status.
-2. Check where `profile/` lives. If it's inside a git repository, check that `.gitignore` covers `profile/`, `tracker/` and `posts/` (where linkedin-post saves drafts). If not, add those lines and say so. If the folder is inside a public repo the user doesn't control, warn them and suggest moving it.
-3. Scan the files for anything that looks like a home address, phone number, personal email, account number, or someone else's private details (family, colleagues' performance). Ask the user whether each should stay.
-4. Remind them in one line: "Everything in profile/ stays on this computer. Nothing here is committed or shared unless you do it yourself."
-
-## Finish
-
-Show a short table: file / status (done, partial, skipped) / what's still `[TODO]`. Then suggest the first thing to try, based on what they set up:
-
-- LinkedIn: "Help me write a post about [a story from about-me.md]."
-- Resume: "Here's a job posting, tailor my resume for it."
-- Outreach: "Here's a hiring manager's post. Is it a fit?"
-- Interview: "Run a mock interview for [role] at [company]."
-
-## Updating later
-
-"Update my voice", "add a story", "change my targets": open just that file, show what's there, ask only about the part that's changing, and show the edit before saving.
+To change one thing ("update my voice", "add a story", "change my targets"), open just that file, show what's there, ask only about the part that's changing, and show the edit before saving.

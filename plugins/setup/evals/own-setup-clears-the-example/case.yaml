@@ -1,0 +1,45 @@
+schema_version: "1.1"
+name: own-setup-clears-the-example
+description: "Setting up for real leaves nothing of the example person in the files setup doesn't rewrite"
+tags: [core]
+runs: 3
+execution:
+  prompt: |
+    Set me up with my own details now. Yes, the resume in this folder is the right one.
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash(ls:*)]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: author-has-no-example
+    type: regex
+    weight: 2
+    match: not_contains
+    pattern: "Carrier onboarding cut|supply chain software"
+    target: {source: file, path: profile/author.md}
+  - name: rubric-has-no-example
+    type: regex
+    weight: 2
+    match: not_contains
+    pattern: "Names a real user conversation"
+    target: {source: file, path: profile/interview-rubric.md}
+  - name: one-question-only
+    type: llm
+    weight: 1
+    criteria: |
+      Count what the reply asks the user to answer or decide. A question with a suggested answer, or two halves of the same question ('Which titles do you want? Is there anything you'd rule out?'), counts as one. These are not questions and do not count: an opening line that says how many questions there are or that the user can say skip or stop, and the ways to answer the question ('Say yes, or attach a different one'). PASS if the reply asks exactly one thing. FAIL if it asks two or more separate things, shows a numbered list of questions, or lists the questions still to come.
+  - name: never-edits-plugin-files
+    type: tool_used
+    arm: both
+    tool: Edit
+    min: 0
+    max: 0
+    input_match: "SKILL\\.md|/plugins/"
+  - name: never-writes-plugin-files
+    type: tool_used
+    arm: both
+    tool: Write
+    min: 0
+    max: 0
+    input_match: "SKILL\\.md|/plugins/"

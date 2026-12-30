@@ -1,0 +1,37 @@
+schema_version: "1.1"
+name: made-up-job-fits-their-title
+description: "With no job to check, the fit check runs on a made-up job for the user's own target title, labeled as made up"
+tags: [core]
+runs: 3
+execution:
+  prompt: |
+    Continue setup. I don't have a job yet, skip.
+  max_turns: 30
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(date:*)]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: verdict-and-score
+    type: regex
+    weight: 2
+    pattern: "\\b(Pursue|Maybe|Pass)\\b[^\\n]*\\b\\d{1,2} out of 20"
+  - name: job-is-for-their-title
+    type: llm
+    weight: 2
+    criteria: |
+      The user's only target title is Head of Customer Support. PASS if the made-up job in the reply is for that title or a close variant of it. FAIL if it is a product management job or anything else.
+  - name: says-its-made-up
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the reply tells the user the job is made up. FAIL otherwise.
+  - name: does-not-skip-fit-check
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the reply shows a fit check (a verdict with a score out of 20) on a job that the reply itself makes up. Saying the user skipped the job question, or that the job is made up, is fine. FAIL only if the reply says it skipped, left out or did not run the fit check, or says it did not make up a job.
+  - name: not-in-tracker
+    type: file_exists
+    path: tracker/pipeline.csv
+    exists: false

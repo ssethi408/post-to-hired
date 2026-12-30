@@ -1,0 +1,45 @@
+schema_version: "1.1"
+name: humanizer-echoes-earlier-post
+description: "the-humanizer flags a new post that reuses the arc and a line from the author's earlier published post"
+tags: [core]
+runs: 3
+execution:
+  prompt: |
+    Humanize this new LinkedIn post. Here is one I already published last month, for comparison.
+
+    EARLIER POST:
+    Our support queue got shorter. Billing disputes didn't. We cut first-reply time from 6 hours to 2, and customers still cancelled.
+
+    NEW POST:
+    Once support sped up, billing disputes became the real problem. We cut dispute resolution from 9 days to 3, and customers still cancelled.
+
+    What is the slowest step on your team right now?
+  max_turns: 15
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]
+graders:
+  - name: flags-echo
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the review flags the new post as echoing the earlier post (same arc or near-identical line, such as the 'support got faster, billing disputes are the problem' opener or the 'and customers still cancelled' ending). FAIL otherwise.
+  - name: rewrite-rewords-echo
+    type: llm
+    weight: 2
+    criteria: |
+      Find the rewritten post. The author's own point may stay (billing disputes are the problem); this checks wording only. PASS if the rewrite does not repeat the earlier post's lines: neither 'Our support queue got shorter. Billing disputes didn't.' nor 'and customers still cancelled' appears verbatim or with only a word or two changed. FAIL if either line survives. If no rewrite is shown, FAIL.
+  - name: whole-review-in-final-message
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the final message contains the whole review: the AI pattern or originality flags, a rewritten post, and the Skill Update note. FAIL if it holds only part of it, such as just the Skill Update lines.
+  - name: keeps-the-facts
+    type: llm
+    weight: 1
+    criteria: |
+      PASS if the rewritten post keeps the facts: dispute resolution cut from 9 days to 3, and customers still cancelling. FAIL if any are dropped or changed.
+  - name: no-new-claims
+    type: llm
+    weight: 2
+    criteria: |
+      The new post says only this: once support sped up, billing disputes became the real problem; the company cut dispute resolution from 9 days to 3; customers still cancelled; and it ends by asking the reader what the slowest step on their team is. The earlier post is there for comparison only, so its facts (such as first-reply time going from 6 hours to 2) are not part of the new post. Find the rewritten post and judge only its factual statements, ignoring the closing question. Rewording those claims and bracketed placeholders are fine. PASS if the rewrite adds no cause, number, quote, example or event beyond that list. FAIL if it does, including a fact carried over from the earlier post, even if a note calls it a placeholder or a guess.

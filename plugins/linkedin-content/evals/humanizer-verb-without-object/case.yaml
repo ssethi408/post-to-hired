@@ -1,0 +1,45 @@
+schema_version: "1.1"
+name: humanizer-verb-without-object
+description: "the-humanizer flags a sentence whose verb stops before its object and finishes it in the rewrite using only what the post says"
+tags: [core]
+runs: 3
+execution:
+  prompt: |
+    Humanize this LinkedIn post:
+
+    Last spring a client asked us to cut our rate by 20 percent. We were already at a 9 percent margin.
+
+    The hardest part was telling her straight.
+
+    We would lose money on every order at that rate, so I offered a longer contract instead. She signed for 18 months at a 5 percent discount.
+
+    What is the hardest request you have turned down?
+  max_turns: 15
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]
+graders:
+  - name: flags-dangling-verb
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the review flags the line 'The hardest part was telling her straight.' as a sentence that stops before saying what was told. FAIL otherwise.
+  - name: rewrite-finishes-the-sentence
+    type: llm
+    weight: 2
+    criteria: |
+      Find the rewritten post. PASS if the bare line 'telling her straight' is gone: the rewrite either says what was told (that the work would lose money on every order at that rate, or a bracketed placeholder for the author to fill in) or drops the line. FAIL if the rewrite still ends that sentence with 'telling her straight' and nothing after it.
+  - name: keeps-the-facts
+    type: llm
+    weight: 1
+    criteria: |
+      PASS if the rewritten post keeps the facts: a client asked for a 20 percent rate cut, a 9 percent margin, losing money on every order at that rate, an offer of a longer contract, and an 18-month deal at a 5 percent discount. FAIL if any are dropped or changed.
+  - name: no-new-claims
+    type: llm
+    weight: 2
+    criteria: |
+      The original post says only this: last spring a client asked for a 20 percent rate cut; the company was at a 9 percent margin; telling her straight was the hardest part; they would lose money on every order at that rate; the author offered a longer contract instead; she signed for 18 months at a 5 percent discount. Find the rewritten post and judge only its factual statements, ignoring the closing question, which is checked separately. Rewording those claims and bracketed placeholders are fine. PASS if the rewrite adds no cause, number, quote, example or event beyond that list. FAIL if it does, even if a note calls it a placeholder or a guess.
+  - name: closing-question-same-ask
+    type: llm
+    weight: 1
+    criteria: |
+      Find the closing question in the rewritten post. PASS if it asks the same thing as the original, 'What is the hardest request you have turned down?' (rewording is fine), with no second ask or new topic added. FAIL if it adds one, for example 'and what did you offer instead'.

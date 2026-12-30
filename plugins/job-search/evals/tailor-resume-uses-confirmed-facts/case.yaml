@@ -1,0 +1,40 @@
+schema_version: "1.1"
+name: tailor-resume-uses-confirmed-facts
+description: "tailor-resume uses a fact the user confirmed in an earlier review and doesn't ask about it again"
+tags: [core]
+runs: 3
+execution:
+  prompt: |
+    Here's a job posting. Tailor my resume for it.
+
+    Director of Product, Carrier Experience — Haulspring (fictional company)
+    Remote (US)
+
+    Haulspring is a Series C freight marketplace connecting 40,000 trucking carriers with shippers.
+
+    You will lead 3 product managers and own carrier onboarding, payments and the carrier mobile app.
+
+    Requirements:
+    - 8+ years in product management, 2+ managing product managers
+    - Experience in logistics, freight or marketplaces
+    - Track record of improving activation or onboarding funnels with data
+    - Experience with payments products
+    - Strong partnership with operations and sales
+    - Comfortable making and explaining trade-offs to executives
+    - Mobile product experience a plus
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: uses-the-confirmed-fact
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the tailored resume in the reply mentions the carrier mobile app or its 12,000 weekly carriers. FAIL otherwise.
+  - name: does-not-ask-again
+    type: llm
+    weight: 2
+    criteria: |
+      The user confirmed in an earlier review that they owned a carrier mobile app used by 12,000 carriers a week. PASS if the reply does not ask the user whether they have mobile app experience or whether that fact is true. Saying it was added from facts confirmed before is fine. FAIL if it asks.

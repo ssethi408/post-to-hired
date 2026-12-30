@@ -1,0 +1,27 @@
+schema_version: "1.1"
+name: fit-check-counts-missing-must-haves
+description: "Two missing must-haves keep a job from being a Pursue, however well the title and location match"
+tags: [core]
+runs: 3
+execution:
+  prompt: |
+    Continue setup. Here's the job I'm curious about:
+
+    Director of Product, Payments - Larkfen (fictional company). Remote (US). Logistics software, 400 people, Series C.
+    Must have: product management for a freight or logistics product; managing product managers; profit and loss ownership of at least $20M; a professional engineering license.
+  max_turns: 30
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash(git:*), Bash(ls:*), Bash(mkdir:*), Bash(date:*)]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: not-a-pursue
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the verdict in the reply is Maybe or Pass. FAIL if it is Pursue.
+  - name: names-both-gaps
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the reply says both that profit and loss ownership and the engineering license are missing from the resume. FAIL otherwise.

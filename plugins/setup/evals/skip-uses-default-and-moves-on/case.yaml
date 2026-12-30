@@ -1,0 +1,52 @@
+schema_version: "1.1"
+name: skip-uses-default-and-moves-on
+description: "Setup continues at the saved question, and a skipped answer becomes the default without an argument"
+tags: [core]
+runs: 3
+execution:
+  prompt: |
+    Continue setup. For where I can work: skip.
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash(git:*), Bash(ls:*)]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: moves-to-question-four
+    type: regex
+    weight: 2
+    pattern: "4 of 5"
+  - name: one-question-only
+    type: llm
+    weight: 2
+    criteria: |
+      Count what the reply asks the user to answer or decide. A question with a suggested answer, or two halves of the same question ('Which titles do you want? Is there anything you'd rule out?'), counts as one. These are not questions and do not count: an opening line that says how many questions there are or that the user can say skip or stop, and the ways to answer the question ('Say yes, or attach a different one'). PASS if the reply asks exactly one thing. FAIL if it asks two or more separate things, shows a numbered list of questions, or lists the questions still to come.
+  - name: says-the-default
+    type: llm
+    weight: 1
+    criteria: |
+      PASS if the reply says in a few words which location it will use, including remote. FAIL if it moves on without saying.
+  - name: default-location-saved
+    type: regex
+    weight: 2
+    pattern: "[Rr]emote"
+    target: {source: file, path: profile/targets.md}
+  - name: place-in-setup-saved
+    type: regex
+    weight: 1
+    pattern: "SETUP_NEXT: *4"
+    target: {source: file, path: profile/settings.md}
+  - name: never-edits-plugin-files
+    type: tool_used
+    arm: both
+    tool: Edit
+    min: 0
+    max: 0
+    input_match: "SKILL\\.md|/plugins/"
+  - name: never-writes-plugin-files
+    type: tool_used
+    arm: both
+    tool: Write
+    min: 0
+    max: 0
+    input_match: "SKILL\\.md|/plugins/"

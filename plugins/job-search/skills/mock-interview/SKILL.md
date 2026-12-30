@@ -24,6 +24,8 @@ Keep: one question per turn, no feedback during the interview, no invented facts
 
 Read `profile/` from the working folder you were started in; never search other folders for a profile. If it's missing, offer the `setup` skill.
 
+If `profile/settings.md` says `USE_PAST_CHATS: no`, use only the working folder and this conversation, even if you remember more about the user.
+
 Ask in one message, skipping anything already known from the conversation or the tracker:
 
 1. **Company and role.** If the tracker or `APPLICATIONS_ROOT` (from `profile/settings.md`) has a folder for this role, use its job description and tailored resume. Otherwise ask for the job posting (URL or pasted text).
@@ -70,11 +72,11 @@ Keep a clean transcript as you go: each question, each follow-up, and the user's
 
 ## Phase 3: Debrief
 
-Do the debrief yourself, in this conversation; don't hand it to an agent. Read `../../agents/interview-debrief.md` (relative to this skill's folder) and follow it exactly: its rubric, its fact checks on every rewrite, and its output format. Inputs: the transcript, the brief if there was one, the style used, the resume text from "Before any agent runs", and `profile/voice.md`, `profile/about-me.md` and `profile/interview-rubric.md` if they exist.
+Do the debrief yourself, in this conversation; don't hand it to an agent. Read `../../agents/interview-debrief.md` (relative to this skill's folder) before you write any of the debrief, and follow it exactly: its rubric, its fact checks on every rewrite, and its output format. Inputs: the transcript, the brief if there was one, the style used, the resume text from "Before any agent runs", and `profile/voice.md`, `profile/about-me.md` and `profile/interview-rubric.md` if they exist.
 
 If the user gave a transcript directly (for example "debrief me" with a pasted transcript), skip Phases 1 and 2 but still do "Before any agent runs" for the resume text.
 
-Show the debrief in that file's output format: readiness, a scorecard with one row per rubric dimension and one column per answer (never just totals), what the follow-ups exposed, rewrites, resume consistency, stories to save, next drill. Then ask whether to save the suggested stories.
+Show the debrief in that file's output format: readiness, a scorecard with one row per rubric dimension (the six default ones: Answered the question, Structure, Specifics, Ownership, Relevance, Length, plus any in `profile/interview-rubric.md`) and one column per answer, then a Total row (a Total row on its own is wrong), what the follow-ups exposed, rewrites, resume consistency, stories to save, next drill. Then ask whether to save the suggested stories.
 
 **Rewrites:** in the user's voice, using only facts from the transcript, the resume, or `profile/about-me.md`. A detail you infer rather than read (for example an order of events implied by a lesson line) gets `[confirm: ...]` so the user checks it before using it. For each weak answer, first look in `profile/about-me.md` for a story that fits the question (a disagreement story for a conflict question, a failure story for a failure question) and build the rewrite from it. Gaps get `[ADD: specific number or example]`, never an invented fact.
 

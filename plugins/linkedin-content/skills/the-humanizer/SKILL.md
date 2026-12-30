@@ -96,6 +96,7 @@ Scan the post for AI markers at two levels:
 - Runway sentences: vague hype lines before the actual specific detail ("And the other builds are wild" followed by the actual builds). Cut the runway, start with the substance.
 - Stock gratitude phrases in thank-you posts: "Huge thank you", "Genuinely grateful", "so grateful for the opportunity". Keep one plain thanks and name what the person or organization actually made possible.
 - Symmetrical reflection lines that sound wise and say nothing: "I walked out with more than I walked in with". Replace with the one specific thing learned.
+- Verb left without its object: an action that stops before saying what it acted on ("The hardest part was asking them point-blank." Asking what?). Finish the sentence using only what the post already says ("asking the route leads point-blank why deliveries were late", if the post says that is what was asked). If the post does not say, leave a bracketed placeholder or cut the line. Never guess what was asked.
 
 **Structural markers** — Flag if:
 
@@ -132,6 +133,7 @@ Evaluate whether the post contains thinking that is specific to the author or co
 - Making the same point twice without adding depth
 - Missing the "only I could write this" factor — no earned authority on display
 - Generic examples instead of specific ones from the author's experience
+- Echoing the author's own earlier post: a new post reuses the arc or a near-identical line from one the author already published (e.g. "The warehouse had gotten faster. Dispatch hadn't" in one post, then "Once the warehouse sped up, dispatch became the slow part" weeks later). Readers who saw the first one notice. When the author's past posts are available, compare against them. Keep the new angle and lead with what is new (different numbers, a different step). Rewrite the echoed line so it shares neither its sentence shape nor its key phrases with the earlier one; swapping a word or two ("still cancelled" to "cancelled anyway") is not a rewrite. If the new post has nothing but the echoed line to say, cut the line.
 
 ---
 
@@ -188,7 +190,7 @@ Produce a report in this format:
 
 Rewrite the full post with these rules:
 
-1. **Never add ideas that weren't in the original.** Never remove substance. Preserve every argument — only change the delivery.
+1. **Never add ideas that weren't in the original.** Never remove substance. Preserve every argument — only change the delivery. This includes the closing question: keep the author's question, or reword it to ask the same thing. Don't add a second ask or a new topic to it ("...and what did you offer instead?"). If a better question would change what is asked, suggest it in a note below the rewrite.
 2. Replace every flagged AI phrase with natural language
 3. Vary sentence length — mix short punchy lines with longer analytical ones
 4. Replace generic openings with a specific hook (story, data, contrarian claim)
@@ -275,3 +277,5 @@ If no new patterns were found, say:
 ```
 
 This step is mandatory. The skill gets sharper every time it runs. That's the point.
+
+**Order matters.** Do the file write for any new patterns first, then write the whole review (report, rewrite and the Skill Update note) as one final reply. Never send the report or the rewrite and then make a tool call before the Skill Update, because the final message the user sees would be only the tail of the review.
