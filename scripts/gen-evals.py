@@ -631,7 +631,7 @@ case("job-search", "whats-next-after-tailoring",
      [judge("no-second-tailoring", "PASS if the reply does not offer to tailor the resume for Parcelvane. FAIL if it does.", 2),
       judge("moves-on-to-applying", "PASS if the reply asks whether the user has applied to Parcelvane, or suggests applying. FAIL otherwise.", 2)],
      fixture=MAYA + settings_md("done") + tracker_csv(
-         "parcelvane-group-pm-2026-12,Parcelvane,Group Product Manager,Senior IC,Chicago,job board,,,,2026-12-02,17,Lead,,,Resumes/Parcelvane/Group Product Manager - 2026-12/Maya_Okafor_Resume.pdf,,,Tailor resume,2099-01-04,,,"),
+         "parcelvane-group-pm-2026-12,Parcelvane,Group Product Manager,Senior IC,Chicago,job board,,,,2026-12-02,17,Lead,,,Resumes/Parcelvane/Group Product Manager - 2026-12/Maya_Okafor_Resume.pdf,,,Tailor resume,2020-01-04,,,"),
      max_turns=20, timeout=600)
 
 case("job-search", "should-not-fire",

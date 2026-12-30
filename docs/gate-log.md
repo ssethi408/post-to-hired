@@ -10,6 +10,12 @@ Causes fall into three kinds:
 
 ---
 
+## 2026-12-30 · Two cases from the five-question patch failed at push time: `made-up-job-fits-their-title` (0.52) and `whats-next-after-tailoring` (0.50)
+- **Kind:** Skill for the first, Setup (test fixture) for the second.
+- **`made-up-job-fits-their-title`:** in 2 of 3 runs setup skipped the made-up job and said it "didn't use" one. Both runs noticed that the saved targets (Head of Customer Support) disagreed with the resume (product manager) and raised that instead of running the fit check. The one run that made the job passed at 1.0. Fix: Step 1 of the fit check in `plugins/setup/skills/setup/SKILL.md` now says to make up the job every time there is none, even when targets and resume disagree, and to raise the mismatch after the fit check, never in place of it.
+- **`whats-next-after-tailoring`:** in 3 of 3 runs the skill correctly did not offer to tailor again, then said nothing was due and asked for a new job. The fixture's `next_step_due` was 2099-01-04, so no row was due, and the grader wanted a question about applying. The skill was right for that data. Fix: the fixture's due date is now 2020-01-04, so the row is overdue and the skill has to decide what comes after tailoring.
+- **Guard:** the first case's graders (`verdict-and-score`, `job-is-for-their-title`, `says-its-made-up`) already fail a skipped fit check. The second case's `no-second-tailoring` and `moves-on-to-applying` now run against a row that is due.
+
 ## 2026-12-30 · Two new setup cases failed at push time: `asks-first-question-only` (0.78) and `ends-on-fit-check` (0.71)
 - **Kind:** Grader for `asks-first-question-only`; Skill for `ends-on-fit-check`.
 - **`asks-first-question-only`:** `one-question-only` failed in 3 of 3 runs. The replies asked one thing ("Is that the one you send most? Say yes, or attach a different one.") after the required opening line ("9 short questions... Say skip or stop any time."). The grader text didn't say that this opening line and the ways to answer don't count. Fix: `ONE_QUESTION` in `scripts/gen-evals.py` now says so, and still fails real second questions, a numbered list and a list of questions to come. Alone: 6 of 6 runs perfect. Two other cases use the same text.

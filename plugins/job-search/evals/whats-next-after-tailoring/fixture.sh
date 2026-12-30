@@ -17,5 +17,5 @@ SETTINGS
 mkdir -p tracker
 cat > tracker/pipeline.csv <<'ROWS'
 id,company,role,level,location,source,contact_name,contact_title,link,date_found,fit_score,stage,outreach_status,applied_date,resume_used,interview_dates,last_contact,next_step,next_step_due,notes,connection,warm_intro
-parcelvane-group-pm-2026-12,Parcelvane,Group Product Manager,Senior IC,Chicago,job board,,,,2026-12-02,17,Lead,,,Resumes/Parcelvane/Group Product Manager - 2026-12/Maya_Okafor_Resume.pdf,,,Tailor resume,2099-01-04,,,
+parcelvane-group-pm-2026-12,Parcelvane,Group Product Manager,Senior IC,Chicago,job board,,,,2026-12-02,17,Lead,,,Resumes/Parcelvane/Group Product Manager - 2026-12/Maya_Okafor_Resume.pdf,,,Tailor resume,2020-01-04,,,
 ROWS
