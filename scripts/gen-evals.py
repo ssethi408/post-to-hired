@@ -253,6 +253,7 @@ case("setup", "made-up-job-fits-their-title",
      [reply_has("verdict-and-score", r"\b(Pursue|Maybe|Pass)\b[^\n]*\b\d{1,2} out of 20", 2),
       judge("job-is-for-their-title", "The user's only target title is Head of Customer Support. PASS if the made-up job in the reply is for that title or a close variant of it. FAIL if it is a product management job or anything else.", 2),
       judge("says-its-made-up", "PASS if the reply tells the user the job is made up. FAIL otherwise.", 2),
+      judge("does-not-skip-fit-check", "PASS if the reply shows a fit check (a verdict with a score out of 20) on a job that the reply itself makes up. Saying the user skipped the job question, or that the job is made up, is fine. FAIL only if the reply says it skipped, left out or did not run the fit check, or says it did not make up a job.", 2),
       {"name": "not-in-tracker", "type": "file_exists", "path": "tracker/pipeline.csv", "exists": False}],
      fixture=GIT_ONLY + RESUME_MD + settings_md(5)
      + "printf '# What I am looking for\\n\\n- Roles and titles: Head of Customer Support\\n"

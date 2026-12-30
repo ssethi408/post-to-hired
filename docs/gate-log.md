@@ -10,6 +10,13 @@ Causes fall into three kinds:
 
 ---
 
+## 2026-12-30 · REPEAT FAILURE: `made-up-job-fits-their-title` (0.71) failed 2 of its last 3 gate runs
+- **Kind:** Skill.
+- **What I saw:** with the user's answer "skip" to question 5, 1 of 3 gate runs skipped the made-up job. It said "I skipped the job fit check as you asked" and raised the mismatch between the saved targets (Head of Customer Support) and the resume (product manager) instead. The earlier fix to Step 1 made it rarer: 6 of 6 alone, then 2 of 3 in the gate.
+- **Cause:** "skip" answers a question about a job, but the model took it as a request to skip the fit check. The table row for question 5 said what to run on "skip" but not what "skip" means.
+- **Fix:** the question 5 row in `plugins/setup/skills/setup/SKILL.md` now says that "skip" means "show me one on a made-up job", never "skip the fit check", to do it in the same reply whatever the targets say, and never to say the fit check was skipped.
+- **Guard:** new grader `does-not-skip-fit-check` in `scripts/gen-evals.py` fails only a reply that says it skipped or did not run the fit check, or did not make up a job. Its first wording also failed correct replies that said "since you skipped" (7 of 9 runs), so it now says that is fine. The failure is named directly instead of showing up only as three other graders failing.
+
 ## 2026-12-30 · `mock-interview-debrief` (0.67) failed at push time after the five-question patch
 - **Kind:** Skill, on a case that was already borderline. The patch only added two lines to `mock-interview` (past-chats rule), and I could not show that they caused it.
 - **What I saw:** the case passed in every earlier gate run (0.83 to 0.93). Alone it now averaged 0.77 over 6 runs. `rewrite-uses-real-story` failed in 5 of 6 and `per-dimension-scores` in 2 of 6. Several runs answered in 1 or 2 turns.

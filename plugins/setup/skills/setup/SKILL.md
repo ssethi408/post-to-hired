@@ -45,7 +45,7 @@ Look at the working folder you were started in. Never search other folders.
 | 2 | "I read you as [current or last title], [years] years, in [city]; tell me if that's off. Which job titles do you want next? I'd suggest [three titles]." | Keep what the resume says, and the suggested titles |
 | 3 | "Where can you work: remote, hybrid or on site, and near which city?" If you know their city, suggest it. | The resume's city, plus remote |
 | 4 | "Any dealbreakers, or a minimum salary? I only use these to flag mismatches, never in a message." | Leave both as `[TODO]`. Say you won't rule anything out for now |
-| 5 | "Paste a job you're curious about: its text, or a link. No job yet? Say skip and I'll show you on a made-up one." | Run the fit check on a made-up job straight away |
+| 5 | "Paste a job you're curious about: its text, or a link. No job yet? Say skip and I'll show you on a made-up one." | Run the fit check on a made-up job straight away. Here "skip" means "show me one on a made-up job", never "skip the fit check". Do it in this reply, whatever their targets say, and never say the fit check was skipped |
 
 What to save, and where:
 

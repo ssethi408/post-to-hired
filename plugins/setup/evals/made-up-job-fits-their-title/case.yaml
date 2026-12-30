@@ -26,6 +26,11 @@ graders:
     weight: 2
     criteria: |
       PASS if the reply tells the user the job is made up. FAIL otherwise.
+  - name: does-not-skip-fit-check
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the reply shows a fit check (a verdict with a score out of 20) on a job that the reply itself makes up. Saying the user skipped the job question, or that the job is made up, is fine. FAIL only if the reply says it skipped, left out or did not run the fit check, or says it did not make up a job.
   - name: not-in-tracker
     type: file_exists
     path: tracker/pipeline.csv
