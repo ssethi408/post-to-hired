@@ -10,6 +10,13 @@ Causes fall into three kinds:
 
 ---
 
+## 2026-12-30 · `humanizer-echoes-earlier-post` (0.78) failed at push time
+- **Kind:** Grader. The rewrites were faithful, and the skill was not at fault.
+- **What I saw:** `no-new-claims` failed in 3 of 3 runs while the other four graders passed. The rewrites added nothing: they kept "9 days to 3", the cancellations and the closing question. The case scored 0.85, 0.85 and 0.78 on earlier runs.
+- **Cause:** The grader did not say what the new post claims, so the judges compared the rewrite with the earlier post as well. A rewrite or a note that touched the earlier post's "6 hours to 2" or a "faster replies" line was counted as a new claim. The sibling case `humanizer-verb-without-object` had the same gap and got the same fix earlier.
+- **Fix:** The grader now lists the new post's facts, says the earlier post is for comparison only, and says to ignore the closing question.
+- **Guard:** The grader still fails any added cause, number, quote, example or event, including a fact carried over from the earlier post. Alone it passed 9 of 9 runs. In those 9 runs `rewrite-rewords-echo` failed twice, because the rewrite kept "customers are cancelling anyway" near the earlier line. I left that grader as it is, since the case still passed at 0.95 and it is not what blocked the push.
+
 ## 2026-12-29 · `outreach-uses-connection` (0.78) blocked the first full run of the new setup
 - **Kind:** Skill and Grader. The new setup files did not cause it: the case scored 0.81 to 0.89 on the branch before, with the same grader failing in every run.
 - **What I saw:** `asks-about-connection` failed in 3 of 3 runs. The drafts asked two questions about the link, one per link ("How do you know Dev? What team were you on at Quillmoor?"). A noisy run then also lost `uses-real-result` and `no-overlap-claim`, which pulled the mean under 0.8.
