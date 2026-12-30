@@ -1,6 +1,6 @@
 # Longer rounds
 
-First-time setup (`SKILL.md`) asks 9 short questions and leaves the rest for later. These rounds add depth, one profile file at a time. Run one only when:
+First-time setup (`SKILL.md`) asks 5 short questions and leaves the rest for later. These rounds add depth, one profile file at a time. Run one only when:
 
 - the user asks for it ("add more stories", "set up my LinkedIn profile", "do the full setup"), or
 - another skill hands off here because it needs that file (`linkedin-post` and `linkedin-funnel-playbook` need Round 5 before the first LinkedIn post; `mock-interview` works better after Round 3).
@@ -21,7 +21,7 @@ Ask:
 2. What level: individual contributor, manager, director, executive?
 3. Which industries or kinds of company (size, stage)?
 4. Location and remote preference?
-5. Compensation floor? (Optional. Say it's only used to flag mismatches and never leaves their computer.)
+5. Compensation floor? (Optional. Say it's only used to flag mismatches and never goes in a message.)
 6. Dealbreakers, and any dream companies?
 
 Write `profile/targets.md` in the shape of `templates/targets.md`.

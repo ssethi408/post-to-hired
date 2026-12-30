@@ -27,6 +27,6 @@ cat > profile/settings.md <<'SETTINGS'
 - RESUME_LENGTH_PAGES: 2
 - TRACKER: tracker/pipeline.csv
 - USE_PAST_CHATS: no
-- SETUP_NEXT: 5
+- SETUP_NEXT: 3
 SETTINGS
 printf '# What I am looking for\n\n- Roles and titles: Director of Product, Group Product Manager\n- Not interested in: [TODO]\n- Location and remote preference:\n- Compensation floor:\n- Dealbreakers:\n' > profile/targets.md

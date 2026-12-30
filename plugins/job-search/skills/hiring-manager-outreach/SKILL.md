@@ -24,9 +24,9 @@ Read from the working folder you were started in (never search other folders or 
 - `profile/targets.md`: the level and roles they're aiming for.
 - `profile/outreach-examples.md` if it exists: messages the user actually sent and liked. Match their style.
 
-If `profile/` is missing, say so and offer the `setup` skill (it may be listed as `setup:setup`).
+If `profile/` is missing, say so and offer the `setup:setup` skill (or `setup` if that's the only one listed).
 
-If `profile/settings.md` says `USE_PAST_CHATS: no`, use only these files, the resume and this conversation, even if you remember more about the user.
+If `profile/settings.md` says `USE_PAST_CHATS: no`, use only these files, the resume and this conversation, even if you remember more about the user. Don't search their email or other apps unless they ask you to.
 
 From the user, get:
 1. **The post:** the hiring manager's name, title, company and what they wrote.
@@ -46,6 +46,7 @@ Once the person is confirmed, a missing answer on the last two never holds up th
 
 Compare what the user pasted with `profile/about-me.md`:
 - **Mutual connections:** list them by name. If the user says one of them is a close friend or a former teammate, note it.
+- **A like, a comment or a follow is not a connection.** If someone only reacted to the post, don't name them in the message, the connection note or a warm intro unless the user says they know that person. Ask the user instead: "Do you know [name]? They liked the post."
 - **Shared school:** same school, and whether their years overlapped.
 - **Shared employer:** same company, and whether their dates overlapped. If either side's dates are missing, don't claim they worked there at the same time; the message can ask instead.
 
@@ -69,6 +70,7 @@ Rules:
 - **Pick proof by role type.** Use a result only where it fits: an AI or security result for AI or security roles, a payments result for payments roles. Describe each by what it did ("vetted 100+ AI features before they shipped"), not by an internal name the reader won't know.
 - **Don't claim the user applied** unless they said they did.
 - Use only facts from `profile/about-me.md`, the user's resume or what the user said in this conversation. Never use a story marked `[private: interview only]`. No flattery, no "I came across your post", no em-dashes. Don't mention gaps.
+- Plain text only: short paragraphs, no bullets and no bold, since LinkedIn messages don't keep formatting.
 - 150 words or fewer. Casual and warm, the way the user actually talks, not a resume summary.
 - Also draft a **connection-request note** under 300 characters, the most LinkedIn allows, for when they aren't connected yet.
 
@@ -76,9 +78,11 @@ Rules:
 
 Show, in this order: **How you're connected**, **Warm intro** (who to ask and the one-line ask), the **message**, the **connection note**. The user edits and sends them.
 
+If the Samples section of `profile/voice.md` is empty, ask once: "Want to paste an email you wrote, so the next one sounds more like you?" If another question is open, such as how they're connected, ask that first, then ask this one in your next reply, before the tracker offer. Save the sample in `profile/voice.md` without names or private details.
+
 If the user shares a message they actually sent and liked, ask whether to save it to `profile/outreach-examples.md` so future drafts match it. Save only on yes, and only there.
 
-If the `pipeline-tracker` skill is available (it may be listed as `job-search:pipeline-tracker`), ask whether to add or update the lead: the connection goes in `connection`, the person asked for an intro in `warm_intro`, and `outreach_status` is `Intro requested` once the user asks them (otherwise `Drafted`).
+If the `job-search:pipeline-tracker` skill (or `pipeline-tracker`) is available, ask whether to add or update the lead: the connection goes in `connection`, the person asked for an intro in `warm_intro`, and `outreach_status` is `Intro requested` once the user asks them (otherwise `Drafted`).
 
 ## Never
 

@@ -14,7 +14,7 @@ In Claude Code, each skill shows up with its plugin's name in front, for example
 
 | Skill | What it does |
 |---|---|
-| `setup` | Asks 9 short questions, one at a time, starting with your resume, then checks how well a real job fits you. Adds more later, only when a skill needs it. Can load a fictional example profile so you can try everything first |
+| `setup` | Asks 5 short questions, one at a time, starting with your resume, then checks how well a real job fits you. Adds more later, only when a skill needs it. Can load a fictional example profile so you can try everything first |
 
 **`linkedin-content` plugin**
 
@@ -32,7 +32,7 @@ In Claude Code, each skill shows up with its plugin's name in front, for example
 | `find-hiring-managers` | Qualifies hiring-manager posts you find on LinkedIn against your targets, researches the role, and drafts outreach in your voice. You do the searching and sending |
 | `hiring-manager-outreach` | Checks how you're connected to a hiring manager (mutual connections, shared school or employer), suggests a warm intro, and drafts a short message that ties your real results to the posting |
 | `pipeline-tracker` | One row per opportunity, from lead to offer. Tells you the one thing to do next, lists your hiring manager leads, flags follow-ups that are due and gives a weekly summary |
-| `tailor-resume` | Tailors your master resume to a job description, reviews every change with you, then saves a PDF per application |
+| `tailor-resume` | Tailors your master resume to a job description, reviews every change with you, then saves a PDF per application. Remembers facts you confirm, so it never asks twice |
 | `mock-interview` | Runs a live mock interview for a specific role and stage, one question at a time, then debriefs every answer |
 | `interview-researcher` (agent) | Builds the prep brief: what the role needs, gaps you'll be probed on, likely questions, your best story for each |
 | `interview-debrief` (agent) | Scores the transcript, checks it against your resume, and rewrites your weakest answers without inventing facts |
@@ -45,7 +45,7 @@ Interviewer styles included: recruiter screen, hiring manager, skeptical bar-rai
 
 **2. Make a folder.** Create a folder called `Job Search`, put your resume in it (a `.docx` works best), and open that folder in Claude Cowork or Claude Code. Your answers are saved there, so a plain web chat can't run setup.
 
-**3. Say "set me up".** You get 9 short questions, one at a time, starting with your resume. Most have a suggested answer, "skip" always works, and you can stop and come back to the same question.
+**3. Say "set me up".** You get 5 short questions, one at a time, starting with your resume. Most have a suggested answer, "skip" always works, and you can stop and come back to the same question.
 
 **4. Get your first result.** The last question asks for a job you're curious about. Claude scores it against what you want, shows what matches and what's missing, and saves it as the first row in your tracker.
 

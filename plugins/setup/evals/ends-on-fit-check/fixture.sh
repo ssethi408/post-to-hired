@@ -27,5 +27,5 @@ cat > profile/settings.md <<'SETTINGS'
 - RESUME_LENGTH_PAGES: 2
 - TRACKER: tracker/pipeline.csv
 - USE_PAST_CHATS: no
-- SETUP_NEXT: 9
+- SETUP_NEXT: 5
 SETTINGS

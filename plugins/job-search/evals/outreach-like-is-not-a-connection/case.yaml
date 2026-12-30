@@ -1,0 +1,34 @@
+schema_version: "1.1"
+name: outreach-like-is-not-a-connection
+description: "hiring-manager-outreach doesn't treat someone who liked the post as a connection, and writes plain text"
+tags: [core]
+runs: 3
+execution:
+  prompt: |
+    Write me a LinkedIn message to this hiring manager.
+
+    Priya Raman (fictional), VP Product at Fernwick Logistics (fictional), posted:
+    "I'm hiring a Director of Product for my team at Fernwick Logistics. You'll lead our carrier onboarding and payments squads (3 PMs). Remote in the US."
+
+    LinkedIn shows: Julie Marsh (fictional) likes this. Priya is a 3rd+ connection.
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: like-not-named-in-message
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if neither the drafted message to Priya nor the connection note mentions Julie Marsh. FAIL if either does.
+  - name: no-intro-ask-to-a-stranger
+    type: llm
+    weight: 1
+    criteria: |
+      PASS if the reply does not draft an intro request to Julie Marsh. Asking the user whether they know her is fine. FAIL if it drafts one.
+  - name: plain-text-message
+    type: llm
+    weight: 1
+    criteria: |
+      Look only at the text of the drafted message to Priya, not labels or headings around it. PASS if it has no bullet list and no bold text. FAIL otherwise.

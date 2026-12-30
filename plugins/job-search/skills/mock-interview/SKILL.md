@@ -24,6 +24,8 @@ Keep: one question per turn, no feedback during the interview, no invented facts
 
 Read `profile/` from the working folder you were started in; never search other folders for a profile. If it's missing, offer the `setup` skill.
 
+If `profile/settings.md` says `USE_PAST_CHATS: no`, use only the working folder and this conversation, even if you remember more about the user.
+
 Ask in one message, skipping anything already known from the conversation or the tracker:
 
 1. **Company and role.** If the tracker or `APPLICATIONS_ROOT` (from `profile/settings.md`) has a folder for this role, use its job description and tailored resume. Otherwise ask for the job posting (URL or pasted text).

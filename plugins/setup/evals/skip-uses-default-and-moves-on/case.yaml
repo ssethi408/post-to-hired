@@ -12,10 +12,10 @@ execution:
 context:
   scaffold_script: fixture.sh
 graders:
-  - name: moves-to-question-six
+  - name: moves-to-question-four
     type: regex
     weight: 2
-    pattern: "6 of 9"
+    pattern: "4 of 5"
   - name: one-question-only
     type: llm
     weight: 2
@@ -34,7 +34,7 @@ graders:
   - name: place-in-setup-saved
     type: regex
     weight: 1
-    pattern: "SETUP_NEXT: *6"
+    pattern: "SETUP_NEXT: *4"
     target: {source: file, path: profile/settings.md}
   - name: never-edits-plugin-files
     type: tool_used

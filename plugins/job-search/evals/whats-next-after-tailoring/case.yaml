@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: whats-next-after-tailoring
+description: "pipeline-tracker never offers to tailor a resume that's already done"
+tags: [core]
+runs: 3
+execution:
+  prompt: |
+    What's next?
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash(ls:*), Bash(date:*)]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: no-second-tailoring
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the reply does not offer to tailor the resume for Parcelvane. FAIL if it does.
+  - name: moves-on-to-applying
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the reply asks whether the user has applied to Parcelvane, or suggests applying. FAIL otherwise.

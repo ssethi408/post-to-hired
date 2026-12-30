@@ -28,7 +28,9 @@ Tell them to paste each promising post (or the post's text plus the poster's nam
 
 ## Mode 2: Qualify
 
-Read `profile/targets.md`, `profile/voice.md` and `profile/about-me.md` from the working folder you were started in. Never search other folders or the rest of the computer for a profile. If `profile/` is missing, say so and offer the `setup` skill (it may be listed as `setup:setup`).
+Read `profile/targets.md`, `profile/voice.md` and `profile/about-me.md` from the working folder you were started in. Never search other folders or the rest of the computer for a profile. If `profile/` is missing, say so and offer the `setup:setup` skill (or `setup` if that's the only one listed).
+
+If `profile/settings.md` says `USE_PAST_CHATS: no`, use only the working folder and this conversation, even if you remember more about the user.
 
 For each post or listing the user pastes:
 
@@ -50,13 +52,13 @@ If any contact is a best guess, end with one question that asks the user to chec
 
 ## Mode 3: Outreach
 
-For each lead marked Pursue, or any lead the user picks, load the `hiring-manager-outreach` skill (it may be listed as `job-search:hiring-manager-outreach`) and follow it. It checks how the user is connected to the hiring manager, finds a warm intro, and drafts the message and a connection note under 300 characters. Pass along what you already have: the post, the job listing, the research from Mode 2, and whether the contact is confirmed or a best guess.
+For each lead marked Pursue, or any lead the user picks, load the `job-search:hiring-manager-outreach` skill (or `hiring-manager-outreach` if that's the only one listed) and follow it. It checks how the user is connected to the hiring manager, finds a warm intro, and drafts the message and a connection note under 300 characters. Pass along what you already have: the post, the job listing, the research from Mode 2, and whether the contact is confirmed or a best guess.
 
 If that skill isn't available, draft a 3 to 5 sentence message and a connection note under 300 characters yourself: quote what the poster said they need, give one true result from `profile/about-me.md` that matches it, and ask for a 15-minute call. No flattery, no em-dashes, no invented connections. The user edits and sends them.
 
 ## Mode 4: Hand off to the tracker
 
-After qualifying or drafting, ask: "Add these to the tracker?" If a drafted message still waits on an answer about the connection, ask this afterwards. On yes, load the `pipeline-tracker` skill (it may be listed as `job-search:pipeline-tracker`) and pass each lead's fields: company, role, poster name and title, post link, date found, fit score, verdict, outreach status (Drafted / Sent), next step, and whether the contact is confirmed or a best guess.
+After qualifying or drafting, ask: "Add these to the tracker?" If a drafted message still waits on an answer about the connection, ask this afterwards. On yes, load the `job-search:pipeline-tracker` skill (or `pipeline-tracker` if that's the only one listed) and pass each lead's fields: company, role, poster name and title, post link, date found, fit score, verdict, outreach status (Drafted / Sent), next step, and whether the contact is confirmed or a best guess.
 
 ## Never
 

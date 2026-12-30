@@ -9,7 +9,9 @@ One row per opportunity. Every other skill in `job-search` reads from it or writ
 
 ## Where the tracker lives
 
-Read `profile/settings.md` in the working folder you were started in. Never search other folders or the rest of the computer for a profile or tracker; if `profile/` is missing, say so and offer the `setup` skill (it may be listed as `setup:setup`).
+Read `profile/settings.md` in the working folder you were started in. Never search other folders or the rest of the computer for a profile or tracker; if `profile/` is missing, say so and offer the `setup:setup` skill (or `setup` if that's the only one listed).
+
+If `profile/settings.md` says `USE_PAST_CHATS: no`, use only the working folder and this conversation, even if you remember more about the user.
 
 Read `TRACKER` from `profile/settings.md`. It can be:
 
@@ -78,10 +80,10 @@ When the user asks for their hiring manager leads, contacts or people to message
 ### What's next
 When the user says "what's next?" or comes back without a clear ask, re-read TRACKER and `profile/settings.md`, then give **one** thing to do, never a list. Take the first that applies:
 
-1. `SETUP_NEXT` in `profile/settings.md` is a number: setup isn't finished, so load the `setup` skill (it may be listed as `setup:setup`) and go on from that question.
+1. `SETUP_NEXT` in `profile/settings.md` is a number: setup isn't finished, so load the `setup:setup` skill (or `setup` if that's the only one listed) and go on from that question.
 2. An interview in the next 3 days: offer a mock interview.
 3. A follow-up that's due: offer to draft it. Take the most overdue, by the rules under "Follow-ups due".
-4. The `Lead` with the best `fit_score`: offer to tailor the resume, or to draft the message if there's a contact. Leave out a lead the user put off until its `next_step_due` comes round.
+4. The `Lead` with the best `fit_score`: if `resume_used` is empty, offer to tailor the resume. If it's filled in, never offer to tailor again: ask whether they've applied, or offer to draft the message if there's a contact and none has been drafted. Leave out a lead the user put off until its `next_step_due` comes round.
 5. Nothing open: ask them to paste a job or a hiring manager's post they like. That request is the question.
 
 When the user says no or not now, move that row's `next_step_due` to when they'd rather do it (a week from today if they don't say), so tomorrow's answer is different.

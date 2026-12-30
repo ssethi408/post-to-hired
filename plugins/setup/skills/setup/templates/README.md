@@ -2,7 +2,7 @@
 
 Every post-to-hired skill reads your `profile/` folder. It lives in the working folder you open in Claude, never inside the plugin.
 
-The easiest way to fill it in is the `setup` skill: open your working folder in Claude and say "set me up". It asks 9 short questions, one at a time. To do it by hand, copy the `.md` templates in this folder (not this README) into `profile/` and fill them in. For a finished example, see `../example/maya-okafor/`.
+The easiest way to fill it in is the `setup` skill: open your working folder in Claude and say "set me up". It asks 5 short questions, one at a time. To do it by hand, copy the `.md` templates in this folder (not this README) into `profile/` and fill them in. For a finished example, see `../example/maya-okafor/`.
 
 | File | Used by | What goes in it |
 |---|---|---|

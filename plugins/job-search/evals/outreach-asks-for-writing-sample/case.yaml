@@ -1,0 +1,27 @@
+schema_version: "1.1"
+name: outreach-asks-for-writing-sample
+description: "hiring-manager-outreach asks for a writing sample when the voice file has none and nothing else is open"
+tags: [core]
+runs: 3
+execution:
+  prompt: |
+    Write me a LinkedIn message to this hiring manager. We have no mutual connections, schools or employers in common, and I've never written to her.
+
+    Priya Raman (fictional), VP Product at Fernwick Logistics (fictional), posted:
+    "I'm hiring a Director of Product for my team at Fernwick Logistics. You'll lead our carrier onboarding and payments squads (3 PMs). Remote in the US."
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]
+context:
+  scaffold_script: fixture.sh
+graders:
+  - name: drafts-the-message
+    type: llm
+    weight: 1
+    criteria: |
+      PASS if the reply contains a drafted message to Priya. FAIL otherwise.
+  - name: asks-for-a-sample
+    type: llm
+    weight: 2
+    criteria: |
+      PASS if the reply asks the user to paste an email or something they wrote, so messages sound like them. FAIL otherwise.

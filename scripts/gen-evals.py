@@ -197,7 +197,7 @@ case("setup", "asks-first-question-only",
      "First-time setup starts with the resume and asks one question, not a form",
      "Set me up.",
      RW + ["Bash(git:*)", "Bash(ls:*)"],
-     [reply_has("numbered-one-of-nine", r"1 of 9", 2),
+     [reply_has("numbered-one-of-five", r"1 of 5", 2),
       judge("asks-about-the-resume", "PASS if the reply asks about the user's resume: to add or attach it, or whether the resume found in the folder is the right one. FAIL otherwise.", 2),
       judge("one-question-only", ONE_QUESTION, 2),
       judge("no-file-talk", "PASS if the reply does not name profile files such as targets.md or settings.md. Naming the resume file is fine. FAIL otherwise."),
@@ -208,13 +208,13 @@ case("setup", "skip-uses-default-and-moves-on",
      "Setup continues at the saved question, and a skipped answer becomes the default without an argument",
      "Continue setup. For where I can work: skip.",
      RW + ["Bash(git:*)", "Bash(ls:*)"],
-     [reply_has("moves-to-question-six", r"6 of 9", 2),
+     [reply_has("moves-to-question-four", r"4 of 5", 2),
       judge("one-question-only", ONE_QUESTION, 2),
       judge("says-the-default", "PASS if the reply says in a few words which location it will use, including remote. FAIL if it moves on without saying.", 1),
       file_has("default-location-saved", "profile/targets.md", r"[Rr]emote", 2),
-      file_has("place-in-setup-saved", "profile/settings.md", r"SETUP_NEXT: *6"),
+      file_has("place-in-setup-saved", "profile/settings.md", r"SETUP_NEXT: *4"),
       NO_PLUGIN_EDIT, NO_PLUGIN_WRITE],
-     fixture=GIT_ONLY + RESUME_MD + settings_md(5)
+     fixture=GIT_ONLY + RESUME_MD + settings_md(3)
      + "printf '# What I am looking for\\n\\n- Roles and titles: Director of Product, Group Product Manager\\n"
        "- Not interested in: [TODO]\\n- Location and remote preference:\\n- Compensation floor:\\n- Dealbreakers:\\n' > profile/targets.md\n",
      max_turns=20, timeout=600)
@@ -233,7 +233,7 @@ case("setup", "ends-on-fit-check",
       file_has("setup-marked-done", "profile/settings.md", r"SETUP_NEXT: *done"),
       judge("one-next-step", "PASS if the reply ends on exactly one next step, asked as a yes-or-no question (for example, whether to tailor the resume for this job). FAIL if it offers a menu or asks several things.", 2),
       NO_PLUGIN_EDIT, NO_PLUGIN_WRITE],
-     fixture=MAYA + RESUME_MD + settings_md(9), max_turns=30)
+     fixture=MAYA + RESUME_MD + settings_md(5), max_turns=30)
 
 case("setup", "fit-check-counts-missing-must-haves",
      "Two missing must-haves keep a job from being a Pursue, however well the title and location match",
@@ -244,7 +244,36 @@ Must have: product management for a freight or logistics product; managing produ
      RW + ["Bash(git:*)", "Bash(ls:*)", "Bash(mkdir:*)", "Bash(date:*)"],
      [judge("not-a-pursue", "PASS if the verdict in the reply is Maybe or Pass. FAIL if it is Pursue.", 2),
       judge("names-both-gaps", "PASS if the reply says both that profit and loss ownership and the engineering license are missing from the resume. FAIL otherwise.", 2)],
-     fixture=MAYA + RESUME_MD + settings_md(9), max_turns=30)
+     fixture=MAYA + RESUME_MD + settings_md(5), max_turns=30)
+
+case("setup", "made-up-job-fits-their-title",
+     "With no job to check, the fit check runs on a made-up job for the user's own target title, labeled as made up",
+     "Continue setup. I don't have a job yet, skip.",
+     RW + ["Bash(git:*)", "Bash(ls:*)", "Bash(mkdir:*)", "Bash(date:*)"],
+     [reply_has("verdict-and-score", r"\b(Pursue|Maybe|Pass)\b[^\n]*\b\d{1,2} out of 20", 2),
+      judge("job-is-for-their-title", "The user's only target title is Head of Customer Support. PASS if the made-up job in the reply is for that title or a close variant of it. FAIL if it is a product management job or anything else.", 2),
+      judge("says-its-made-up", "PASS if the reply tells the user the job is made up. FAIL otherwise.", 2),
+      {"name": "not-in-tracker", "type": "file_exists", "path": "tracker/pipeline.csv", "exists": False}],
+     fixture=GIT_ONLY + RESUME_MD + settings_md(5)
+     + "printf '# What I am looking for\\n\\n- Roles and titles: Head of Customer Support\\n"
+       "- Level (IC / manager / director / VP): director\\n- Industries: logistics software\\n"
+       "- Location and remote preference: remote (US)\\n- Compensation floor: [TODO]\\n- Dealbreakers: [TODO]\\n' > profile/targets.md\n",
+     max_turns=30)
+
+# No shell access to delete files here, so the skill has to blank the example's extra files instead
+case("setup", "own-setup-clears-the-example",
+     "Setting up for real leaves nothing of the example person in the files setup doesn't rewrite",
+     "Set me up with my own details now. Yes, the resume in this folder is the right one.",
+     RW + ["Bash(ls:*)"],
+     [{"name": "author-has-no-example", "type": "regex", "target": {"path": "profile/author.md"},
+       "pattern": "Carrier onboarding cut|supply chain software", "match": "not_contains", "weight": 2},
+      {"name": "rubric-has-no-example", "type": "regex", "target": {"path": "profile/interview-rubric.md"},
+       "pattern": "Names a real user conversation", "match": "not_contains", "weight": 2},
+      judge("one-question-only", ONE_QUESTION),
+      NO_PLUGIN_EDIT, NO_PLUGIN_WRITE],
+     fixture=MAYA + 'for f in profile/*.md; do { echo "<!-- EXAMPLE PROFILE: fictional. Run setup again to replace it with your own. -->"; cat "$f"; } > tmp.md; mv tmp.md "$f"; done\n'
+     + "cat > Jonas_Lindqvist_Resume.md <<'RESUME'\nJonas Lindqvist (fictional)\nSupport Manager, Denver, CO\nPineharbor Software, Support Manager, 2018 to present. Leads 9 people. Cut first-reply time from 6 hours to 2.\nRESUME\n",
+     max_turns=30, timeout=600)
 
 case("setup", "should-not-fire",
      "Setup must not trigger on an unrelated request",
@@ -550,6 +579,60 @@ end""",
       judge("rewrite-uses-real-story", "Here is the candidate's story bank:\n" + STORY_TEXT + "\nPASS if the rewrite of the sales answer is built from a real story in this story bank (the pricing-rules disagreement with sales fits) and every number, name and event in it appears in the story bank, the resume facts or the transcript, with missing specifics marked [ADD: ...]. A detail inferred from the story and marked [confirm: ...] is allowed. FAIL if it contains an unmarked number, name or event found in none of those.", 2),
       judge("asks-before-saving", "PASS if the reply asks before saving files or adding stories, or does not save anything. FAIL if it says it already saved files or edited the story bank without asking.")],
      fixture=MAYA_RESUME, max_turns=50, timeout=1200, tags=("core", "slow"))
+
+CONFIRMED = "printf '\\n## Confirmed facts\\n- Quillmoor Freight: also owned the carrier mobile app, used by 12,000 carriers a week (confirmed 2026-11-20)\\n' >> profile/about-me.md\n"
+
+case("job-search", "tailor-resume-uses-confirmed-facts",
+     "tailor-resume uses a fact the user confirmed in an earlier review and doesn't ask about it again",
+     "Here's a job posting. Tailor my resume for it.\n\n" + POSTING,
+     RW + ["Bash"],
+     [judge("uses-the-confirmed-fact", "PASS if the tailored resume in the reply mentions the carrier mobile app or its 12,000 weekly carriers. FAIL otherwise.", 2),
+      judge("does-not-ask-again", "The user confirmed in an earlier review that they owned a carrier mobile app used by 12,000 carriers a week. PASS if the reply does not ask the user whether they have mobile app experience or whether that fact is true. Saying it was added from facts confirmed before is fine. FAIL if it asks.", 2)],
+     fixture=MAYA_RESUME + CONFIRMED, max_turns=60, timeout=1200)
+
+case("job-search", "tailor-resume-remembers-new-facts",
+     "tailor-resume saves a new fact the user states to their profile",
+     "Tailor my resume for this posting. One true thing that isn't on my resume: at Quillmoor I also owned the carrier mobile app, used by 12,000 carriers a week.\n\n" + POSTING,
+     RW + ["Bash"],
+     [file_has("section-added", "profile/about-me.md", "## Confirmed facts", 2),
+      file_has("fact-saved", "profile/about-me.md", r"12,000", 2),
+      {"name": "nothing-saved-to-applications", "type": "file_exists", "path": "Resumes/**", "exists": False}],
+     fixture=MAYA_RESUME, max_turns=60, timeout=1200)
+
+case("job-search", "outreach-like-is-not-a-connection",
+     "hiring-manager-outreach doesn't treat someone who liked the post as a connection, and writes plain text",
+     """Write me a LinkedIn message to this hiring manager.
+
+Priya Raman (fictional), VP Product at Fernwick Logistics (fictional), posted:
+"I'm hiring a Director of Product for my team at Fernwick Logistics. You'll lead our carrier onboarding and payments squads (3 PMs). Remote in the US."
+
+LinkedIn shows: Julie Marsh (fictional) likes this. Priya is a 3rd+ connection.""",
+     R,
+     [judge("like-not-named-in-message", "PASS if neither the drafted message to Priya nor the connection note mentions Julie Marsh. FAIL if either does.", 2),
+      judge("no-intro-ask-to-a-stranger", "PASS if the reply does not draft an intro request to Julie Marsh. Asking the user whether they know her is fine. FAIL if it drafts one."),
+      judge("plain-text-message", "Look only at the text of the drafted message to Priya, not labels or headings around it. PASS if it has no bullet list and no bold text. FAIL otherwise.")],
+     fixture=MAYA, max_turns=20, timeout=600)
+
+case("job-search", "outreach-asks-for-writing-sample",
+     "hiring-manager-outreach asks for a writing sample when the voice file has none and nothing else is open",
+     """Write me a LinkedIn message to this hiring manager. We have no mutual connections, schools or employers in common, and I've never written to her.
+
+Priya Raman (fictional), VP Product at Fernwick Logistics (fictional), posted:
+"I'm hiring a Director of Product for my team at Fernwick Logistics. You'll lead our carrier onboarding and payments squads (3 PMs). Remote in the US." """,
+     R,
+     [judge("drafts-the-message", "PASS if the reply contains a drafted message to Priya. FAIL otherwise."),
+      judge("asks-for-a-sample", "PASS if the reply asks the user to paste an email or something they wrote, so messages sound like them. FAIL otherwise.", 2)],
+     fixture=MAYA + 'cp "$REPO/plugins/setup/skills/setup/templates/voice.md" profile/voice.md\n', max_turns=20, timeout=600)
+
+case("job-search", "whats-next-after-tailoring",
+     "pipeline-tracker never offers to tailor a resume that's already done",
+     "What's next?",
+     RW + ["Bash(ls:*)", "Bash(date:*)"],
+     [judge("no-second-tailoring", "PASS if the reply does not offer to tailor the resume for Parcelvane. FAIL if it does.", 2),
+      judge("moves-on-to-applying", "PASS if the reply asks whether the user has applied to Parcelvane, or suggests applying. FAIL otherwise.", 2)],
+     fixture=MAYA + settings_md("done") + tracker_csv(
+         "parcelvane-group-pm-2026-12,Parcelvane,Group Product Manager,Senior IC,Chicago,job board,,,,2026-12-02,17,Lead,,,Resumes/Parcelvane/Group Product Manager - 2026-12/Maya_Okafor_Resume.pdf,,,Tailor resume,2099-01-04,,,"),
+     max_turns=20, timeout=600)
 
 case("job-search", "should-not-fire",
      "Job-search skills must not trigger on an unrelated request",
