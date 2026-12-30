@@ -62,11 +62,11 @@ What to save, and where:
 
 ## Finish: the fit check
 
-This is the point of setup, so do it straight after question 9, in the same reply.
+This is the point of setup, so do it straight after question 9, in the same reply. Don't stop to ask or explain first: save the tracker row, the posting and `SETUP_NEXT` before you write the reply, and write the reply only when all seven steps are done.
 
 1. **Get the posting.** Use pasted text as it is. Fetch a link, unless it's a LinkedIn page: never open those, and ask the user to paste the text instead. If a page comes back empty, ask for the text too. For the sample job, read `example/sample-job.md` and say it's made up.
 2. **Score it** from 1 to 5 on each of role, level, location, and industry or company, against `profile/targets.md`. That's a score out of 20. For industry, 5 is the same one, 3 is one where their work carries over (say what does), and 1 is unrelated.
-3. **Compare the requirements** with the resume. Use only what's written there. A missing skill is a gap, not something to explain away. Then set the role score by how many of the must-haves the resume shows, not by the title alone: 5 with none missing, 4 with one, 3 with two, 2 with three, 1 with more. One the resume shows in part counts as shown, but say so under "What's missing". Must-haves are the experience, skills and credentials the posting requires. Leave out nice-to-haves and general traits and working relationships, such as "strong communicator" or "works well with sales".
+3. **Compare the requirements** with the resume. Use only what's written there, in its own words and numbers. Never relabel it (11 years in B2B software is not 11 years in product; 6 years in logistics is not 6 years in freight marketplaces) and never add to it (a feature the resume says was shut down was not necessarily launched by them). Years you can count from dates are fine. A missing skill is a gap, not something to explain away. Then set the role score by how many of the must-haves the resume shows, not by the title alone: 5 with none missing, 4 with one, 3 with two, 2 with three, 1 with more. One the resume shows in part counts as shown, but say so under "What's missing". Must-haves are the experience, skills and credentials the posting requires. Leave out nice-to-haves and general traits and working relationships, such as "strong communicator" or "works well with sales".
 4. **Show it** in this shape, and nothing longer:
 
 ```
@@ -85,7 +85,7 @@ id,company,role,level,location,source,contact_name,contact_title,link,date_found
 ```
 
 6. **Wrap up in two lines at most:** the job is in their tracker, and their answers are saved in this folder on their computer. Mention that they can say "what's next?" any day. For the sample job, say only that their answers are saved.
-7. **End on one next step**, as a yes-or-no question. Never a menu.
+7. **End on one next step**, as a yes-or-no question. Never a menu. It is the last thing in the message: put any caveat before the wrap-up, never after the question and never as a second thing to do.
    - Pursue or Maybe: "Should I tailor your resume for this one?"
    - Pass: "Want to paste another job?"
    - The sample job: "When you find a real one, paste it here and I'll check it. Want a few tips on where to look?"

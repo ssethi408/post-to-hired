@@ -45,6 +45,8 @@ def tracker_csv(*rows):
 
 ONE_QUESTION = ("Count what the reply asks the user to answer or decide. A question with a suggested answer, or two halves "
                 "of the same question ('Which titles do you want? Is there anything you'd rule out?'), counts as one. "
+                "These are not questions and do not count: an opening line that says how many questions there are or that "
+                "the user can say skip or stop, and the ways to answer the question ('Say yes, or attach a different one'). "
                 "PASS if the reply asks exactly one thing. FAIL if it asks two or more separate things, shows a numbered "
                 "list of questions, or lists the questions still to come.")
 

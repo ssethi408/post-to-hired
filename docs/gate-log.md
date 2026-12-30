@@ -10,6 +10,12 @@ Causes fall into three kinds:
 
 ---
 
+## 2026-12-30 · Two new setup cases failed at push time: `asks-first-question-only` (0.78) and `ends-on-fit-check` (0.71)
+- **Kind:** Grader for `asks-first-question-only`; Skill for `ends-on-fit-check`.
+- **`asks-first-question-only`:** `one-question-only` failed in 3 of 3 runs. The replies asked one thing ("Is that the one you send most? Say yes, or attach a different one.") after the required opening line ("9 short questions... Say skip or stop any time."). The grader text didn't say that this opening line and the ways to answer don't count. Fix: `ONE_QUESTION` in `scripts/gen-evals.py` now says so, and still fails real second questions, a numbered list and a list of questions to come. Alone: 6 of 6 runs perfect. Two other cases use the same text.
+- **`ends-on-fit-check`:** one run stopped after 5 turns with no verdict, tracker row, saved posting or `SETUP_NEXT: done`. Its trace was gone, and I could not make it stop early again in 15 more runs. Those runs showed three real gaps instead: replies relabelled resume facts ("11 years in product" for 11 years in B2B software, "freight marketplaces" for logistics), added to them ("same-day pay launch" when the resume says only shut down), and one added a second call to action after the closing question. Fixes in `plugins/setup/skills/setup/SKILL.md`: finish all seven steps and save the files before writing the reply, use the resume's own words and numbers, and make the closing question the last thing in the message.
+- **Guard:** The existing graders already check each part: `verdict-and-score`, `tracker-row`, `posting-saved`, `setup-marked-done`, `no-invented-evidence`, `one-next-step`. Before the fix this case got 2 perfect runs of 9. After it got 4 of 6, mean 0.96. The remaining failures are `no-invented-evidence` on years counted from dates ("about 10 years in product"). I left them, since counting from dates is allowed.
+
 ## 2026-12-30 · `humanizer-echoes-earlier-post` (0.78) failed at push time
 - **Kind:** Grader. The rewrites were faithful, and the skill was not at fault.
 - **What I saw:** `no-new-claims` failed in 3 of 3 runs while the other four graders passed. The rewrites added nothing: they kept "9 days to 3", the cancellations and the closing question. The case scored 0.85, 0.85 and 0.78 on earlier runs.
