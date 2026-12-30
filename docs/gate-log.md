@@ -10,6 +10,14 @@ Causes fall into three kinds:
 
 ---
 
+## 2026-12-30 · `mock-interview-debrief` (0.67) failed at push time after the five-question patch
+- **Kind:** Skill, on a case that was already borderline. The patch only added two lines to `mock-interview` (past-chats rule), and I could not show that they caused it.
+- **What I saw:** the case passed in every earlier gate run (0.83 to 0.93). Alone it now averaged 0.77 over 6 runs. `rewrite-uses-real-story` failed in 5 of 6 and `per-dimension-scores` in 2 of 6. Several runs answered in 1 or 2 turns.
+- **Causes:** (1) the rewrites joined the story's facts with lines the story bank doesn't state ("I didn't think we needed it", "sales wasn't sold yet", "the fifth account didn't get what it asked for"). The pilot and the lesson were in the bank, so the numbers were fine. (2) The scorecard sometimes showed only a Total row, because the skill described the scorecard but never named the dimensions or said the debrief file must be read before writing.
+- **Fixes:** `plugins/job-search/agents/interview-debrief.md` now says not to add what someone thought, wanted or was not sold on, or what happened to anything the story omits, and to put it behind `[ADD: ...]` or `[confirm: ...]`. `plugins/job-search/skills/mock-interview/SKILL.md` now says to read the debrief file before writing any of it and names the six default dimensions, with a Total row only after them.
+- **Result:** mean 0.77 before, then 0.80 and 0.85 over two 6-run checks. Still noisy: 1 of 6 runs perfect in the last check.
+- **Guard:** the existing graders `per-dimension-scores` and `rewrite-uses-real-story` cover both causes. They still fail 2 to 3 runs in 6, so this case is likely to flake in the gate. It is a repeat-failure candidate.
+
 ## 2026-12-30 · Two cases from the five-question patch failed at push time: `made-up-job-fits-their-title` (0.52) and `whats-next-after-tailoring` (0.50)
 - **Kind:** Skill for the first, Setup (test fixture) for the second.
 - **`made-up-job-fits-their-title`:** in 2 of 3 runs setup skipped the made-up job and said it "didn't use" one. Both runs noticed that the saved targets (Head of Customer Support) disagreed with the resume (product manager) and raised that instead of running the fit check. The one run that made the job passed at 1.0. Fix: Step 1 of the fit check in `plugins/setup/skills/setup/SKILL.md` now says to make up the job every time there is none, even when targets and resume disagree, and to raise the mismatch after the fit check, never in place of it.
